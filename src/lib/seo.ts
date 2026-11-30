@@ -22,8 +22,8 @@ const OG: Record<PageKey, string> = {
 /* Titles 50-60 characters, descriptions 150-160, one voice per language. */
 const META: Record<PageKey, Record<LangCode, { title: string; description: string }>> = {
   home: {
-    es: { title: "Littleman Labs: Diseño web y anuncios en Ponce, Puerto Rico", description: "Diseñamos sitios web bilingües y manejamos los anuncios y el seguimiento que los llenan de clientes. Ponce, Puerto Rico. Llamada gratis de 20 minutos." },
-    en: { title: "Littleman Labs: Web design and ads in Ponce, Puerto Rico", description: "We design bilingual websites and run the ads and follow-up that fill them with customers. Based in Ponce, Puerto Rico. Book a free 20-minute intro call." },
+    es: { title: "Diseño web y anuncios en Ponce, Puerto Rico | Littleman Labs", description: "Sitio web bilingüe, anuncios en Meta y seguimiento a cada mensaje en un solo sistema. Ponce, Puerto Rico. Agende una llamada gratis de 20 minutos con Littleman Labs." },
+    en: { title: "Web design and ads in Ponce, Puerto Rico | Littleman Labs", description: "A bilingual website, Meta ads and follow-up on every message as one system. Based in Ponce, Puerto Rico. Book a free 20-minute call with Littleman Labs." },
   },
   services: {
     es: { title: "Servicios: diseño web y anuncios en PR | Littleman Labs", description: "Sitios web bilingües a la medida y un sistema de crecimiento con anuncios en Meta, CRM y seguimiento a cada lead. Empiece con un sitio web y crezca a su ritmo." },
@@ -117,7 +117,7 @@ export const baseMetadata = (lang: LangCode): Metadata => ({
 
 /* Real content dates, updated by hand when a page's content changes (a build date would be a false signal). */
 export const LASTMOD: Record<PageKey, string> = {
-  home: "2026-09-19",
+  home: "2026-11-30",
   services: "2026-09-19",
   websites: "2026-09-19",
   ads: "2026-09-19",

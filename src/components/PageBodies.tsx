@@ -1,9 +1,9 @@
-import Hero from "./Hero";
+import Landing from "./landing/Landing";
 import BabyGlass from "./BabyGlassLazy";
 import JsonLd from "./JsonLd";
 import SiteLd from "./SiteLd";
 import { ServicePage, ServicesHub, LegalPage, ContactFaq } from "./InnerPages";
-import { Reveals, Film, Statement, Services, About, AboutMore, Work, Finale, Contact, Frame } from "./Sections";
+import { Reveals, Film, About, AboutMore, Work, Contact } from "./Sections";
 import { breadcrumb, faqLd, serviceLd, metaDescription } from "@/lib/seo";
 import { copy } from "@/lib/i18n";
 import { SITE, localize, type LangCode } from "@/lib/site";
@@ -14,10 +14,11 @@ const crumbs = (lang: LangCode, ...rest: { name: string; path: string }[]) => [
   ...rest.map((r) => ({ name: r.name, path: localize(lang, r.path) })),
 ];
 
+/* The main page is the white booking landing (see components/landing). The dark glass sections
+   (Hero, Statement, Services, Finale) are no longer used on it. */
 export function HomeBody({ lang }: P) {
   return (
     <>
-      <SiteLd lang={lang} />
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -29,17 +30,7 @@ export function HomeBody({ lang }: P) {
           publisher: { "@id": `${SITE.url}/#organization` },
         }}
       />
-      <Frame />
-      <Hero />
-      <BabyGlass />
-      <Reveals>
-        <Film />
-        <Statement />
-        <Services />
-        <About teaser />
-        <Work teaser />
-        <Finale />
-      </Reveals>
+      <Landing lang={lang} />
     </>
   );
 }

@@ -19,7 +19,14 @@ export default function SiteLd({ lang }: { lang: LangCode }) {
     description: metaDescription("home", lang),
     knowsLanguage: ["es", "en"],
     address: { "@type": "PostalAddress", addressLocality: "Ponce", addressRegion: "PR", addressCountry: "US" },
-    areaServed: { "@type": "State", name: "Puerto Rico" },
+    areaServed: [
+      { "@type": "City", name: "Ponce" },
+      { "@type": "State", name: "Puerto Rico" },
+    ],
+    slogan: lang === "en" ? "Turn your messages into customers." : "Convierta sus mensajes en clientes.",
+    contactPoint: [
+      { "@type": "ContactPoint", contactType: lang === "en" ? "sales" : "ventas", telephone: "+1-787-901-9020", email: SITE.email, availableLanguage: ["es", "en"], areaServed: "PR" },
+    ],
     founder: { "@type": "Person", name: "Allan Gianni Rosario Bobet" },
     sameAs: [SITE.instagram, SITE.tiktok, SITE.facebook, ...(SITE.gbp ? [SITE.gbp] : [])],
     ...(SITE.gbp ? { hasMap: SITE.gbp } : {}),

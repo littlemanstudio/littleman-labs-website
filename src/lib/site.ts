@@ -11,6 +11,8 @@ export const SITE = {
   pixelId: "1085932210756511",
   /* Google Business Profile share link. Fill in after the profile is verified, and it flows into the schema. */
   gbp: "",
+  /* Optional booking page (Cal.com, Google Calendar appointment page, HubSpot meetings). Empty: the landing page's own booking form is used. */
+  booking: "",
   formEndpoint: "https://formsubmit.co/ajax/info@littlemanlabs.com",
 } as const;
 
