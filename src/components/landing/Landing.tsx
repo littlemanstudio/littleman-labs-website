@@ -3,7 +3,7 @@ import Image from "next/image";
 import "./landing.css";
 import JsonLd from "../JsonLd";
 import SiteLd from "../SiteLd";
-import { Header, HeroFilm, Reveals, StickyCta, BookForm, Crawler } from "./LandingClient";
+import { Header, HeroFilm, Reveals, StickyCta, BookForm } from "./LandingClient";
 import { landing, parts } from "@/lib/landing";
 import { faqLd } from "@/lib/seo";
 import { SITE, localize, type LangCode } from "@/lib/site";
@@ -323,7 +323,6 @@ export default function Landing({ lang }: { lang: LangCode }) {
 
       <LandingFooter lang={lang} transcript />
 
-      <Crawler />
       <StickyCta label={c.sticky} />
       <Reveals />
     </div>
