@@ -42,7 +42,7 @@ export function Header({ c }: { c: LandingCopy }) {
   );
 }
 
-/* ---------- the reel inside a phone frame: muted loop, sound on request, paused off screen ---------- */
+/* ---------- the reel, full height: muted loop, sound on request, paused off screen ---------- */
 export function HeroFilm({ c }: { c: LandingCopy }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
@@ -83,28 +83,21 @@ export function HeroFilm({ c }: { c: LandingCopy }) {
 
   return (
     <figure className="lp-film">
-      <div className="lp-phone">
-        <span className="lp-island" aria-hidden="true" />
-        <video
-          ref={ref}
-          className="lp-video"
-          src="/video/landing-reel.mp4"
-          poster="/video/landing-reel-poster.webp"
-          width={720}
-          height={1280}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
-          aria-label={c.hero.filmLabel}
-        />
-      </div>
+      <video
+        ref={ref}
+        className="lp-video"
+        src="/video/landing-reel.mp4"
+        poster="/video/landing-reel-poster.webp"
+        width={720}
+        height={1280}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={c.hero.filmLabel}
+      />
       <button type="button" className="lp-sound" onClick={toggle} aria-pressed={!muted}>
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="M11 5 6 9H3v6h3l5 4V5z" />
-          {muted ? <path d="m16 9 5 6m0-6-5 6" /> : <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />}
-        </svg>
         {muted || still ? c.hero.sound : c.hero.mute}
       </button>
     </figure>
@@ -322,7 +315,7 @@ export function BookForm({ c, lang }: { c: LandingCopy["book"]["form"]; lang: st
               {status === "sending" ? c.sending : last ? c.send : c.next}
             </button>
             {step > 0 && (
-              <button className="lp-btn lp-btn-ghost" type="button" onClick={back} disabled={status === "sending"}>
+              <button className="lp-text-btn" type="button" onClick={back} disabled={status === "sending"}>
                 {c.back}
               </button>
             )}

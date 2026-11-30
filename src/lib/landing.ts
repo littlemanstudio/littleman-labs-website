@@ -18,11 +18,6 @@ export const landing = {
       sound: "Activar sonido",
       mute: "Silenciar",
     },
-    facts: [
-      { n: "20 min", l: "Llamada gratis para entender su negocio" },
-      { n: "3 a 7 días", l: "Laborables para tener su sitio en línea" },
-      { n: "ES / EN", l: "Bilingüe desde el primer día" },
-    ],
     problem: {
       label: "Lo que se repite",
       title: "El anuncio no es el problema. Lo que pasa *después* del mensaje, sí.",
@@ -49,11 +44,6 @@ export const landing = {
         title: "Anuncios, CRM y seguimiento a cada lead.",
         body: "Anuncios en Meta administrados cada semana, un CRM donde queda cada llamada, formulario y mensaje de WhatsApp, y un plan de estrategia. Plan mensual.",
         points: ["Anuncios en Meta cada semana", "Seguimiento a cada lead", "Informe mensual de lo que entró"],
-      },
-      report: {
-        title: "Informe mensual",
-        sample: "Formato de ejemplo. Su informe usa sus números reales.",
-        metrics: ["Gasto en anuncios", "Leads", "Costo por lead", "Citas agendadas"],
       },
     },
     process: {
@@ -167,11 +157,6 @@ export const landing = {
       sound: "Turn sound on",
       mute: "Mute",
     },
-    facts: [
-      { n: "20 min", l: "Free call to understand your business" },
-      { n: "3 to 7 days", l: "Business days to get your site live" },
-      { n: "ES / EN", l: "Bilingual from day one" },
-    ],
     problem: {
       label: "What keeps repeating",
       title: "The ad is not the problem. What happens *after* the message is.",
@@ -198,11 +183,6 @@ export const landing = {
         title: "Ads, a CRM and follow-up on every lead.",
         body: "Meta ads managed every week, a CRM where every call, form and WhatsApp message is logged, and a strategy plan. A monthly plan.",
         points: ["Meta ads every week", "Follow-up on every lead", "A monthly report of what came in"],
-      },
-      report: {
-        title: "Monthly report",
-        sample: "Sample layout. Your report uses your real numbers.",
-        metrics: ["Ad spend", "Leads", "Cost per lead", "Booked jobs"],
       },
     },
     process: {

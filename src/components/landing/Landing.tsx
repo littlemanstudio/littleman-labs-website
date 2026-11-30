@@ -48,12 +48,6 @@ const Arrow = () => (
     <path d="M5 12h14M13 6l6 6-6 6" />
   </svg>
 );
-const Check = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="m5 12.5 4.2 4.2L19 7" />
-  </svg>
-);
-
 export function LandingFooter({ lang, transcript = false }: { lang: LangCode; transcript?: boolean }) {
   const c = landing[lang];
   const h = (p: string) => localize(lang, p);
@@ -135,16 +129,13 @@ export default function Landing({ lang }: { lang: LangCode }) {
       <Header c={c} />
 
       <main id="main">
-        {/* ---------- hero: what we do, one action ---------- */}
+        {/* ---------- hero: split screen, headline left, the reel full height right ---------- */}
         <section className="lp-hero" aria-labelledby="hero-title">
-          <div className="lp-wrap lp-hero-grid">
-            <div className="lp-hero-copy">
-              <p className="lp-eyebrow lp-in" style={{ ["--d" as string]: "0ms" }}>
-                {c.hero.eyebrow}
-              </p>
-              <h1 id="hero-title" className="lp-h1 lp-h1-in" style={{ ["--d" as string]: "100ms" }}>
-                <Words text={c.hero.title} />
-              </h1>
+          <div className="lp-hero-copy">
+            <h1 id="hero-title" className="lp-h1 lp-h1-in" style={{ ["--d" as string]: "100ms" }}>
+              <Words text={c.hero.title} />
+            </h1>
+            <div className="lp-hero-low">
               <p className="lp-lead lp-in" style={{ ["--d" as string]: "450ms" }}>
                 {c.hero.body}
               </p>
@@ -153,47 +144,38 @@ export default function Landing({ lang }: { lang: LangCode }) {
                   {c.hero.cta}
                   <Arrow />
                 </a>
-                <a className="lp-btn lp-btn-ghost lp-btn-lg" href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">
+                <a className="lp-link" href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">
                   {c.hero.wa}
                 </a>
               </div>
               <p className="lp-micro lp-in" style={{ ["--d" as string]: "640ms" }}>
                 {c.hero.note}
               </p>
-            </div>
-            <div className="lp-hero-film lp-in" style={{ ["--d" as string]: "250ms" }}>
-              <HeroFilm c={c} />
+              <p className="lp-eyebrow lp-in" style={{ ["--d" as string]: "700ms" }}>
+                {c.hero.eyebrow}
+              </p>
             </div>
           </div>
-          <div className="lp-wrap">
-            <ul className="lp-facts" data-r>
-              {c.facts.map((f) => (
-                <li key={f.n}>
-                  <strong>{f.n}</strong>
-                  <span>{f.l}</span>
-                </li>
-              ))}
-            </ul>
+          <div className="lp-hero-film lp-in" style={{ ["--d" as string]: "250ms" }}>
+            <HeroFilm c={c} />
           </div>
         </section>
 
-        {/* ---------- the problem: why requests do not become customers ---------- */}
-        <section className="lp-sec lp-alt-bg" aria-labelledby="problem-title">
-          <div className="lp-wrap lp-narrow">
+        {/* ---------- the problem: one statement, three plain rows ---------- */}
+        <section className="lp-sec" aria-labelledby="problem-title">
+          <div className="lp-wrap">
             <p className="lp-label" data-r>
               {c.problem.label}
             </p>
-            <h2 id="problem-title" className="lp-h2" data-r>
+            <h2 id="problem-title" className="lp-h2 lp-wide" data-r>
               <Words text={c.problem.title} />
             </h2>
             <p className="lp-body" data-r>
               {c.problem.body}
             </p>
-          </div>
-          <div className="lp-wrap">
-            <ol className="lp-problems">
-              {c.problem.items.map((it, i) => (
-                <li key={it.t} data-r style={{ ["--d" as string]: `${i * 90}ms` }}>
+            <ol className="lp-rows">
+              {c.problem.items.map((it) => (
+                <li key={it.t} data-r>
                   <h3>{it.t}</h3>
                   <p>{it.d}</p>
                 </li>
@@ -205,82 +187,51 @@ export default function Landing({ lang }: { lang: LangCode }) {
           </div>
         </section>
 
-        {/* ---------- the system ---------- */}
-        <section className="lp-sec" aria-labelledby="system-title">
+        {/* ---------- the system: two plain rows, no cards ---------- */}
+        <section className="lp-sec lp-sec-tight" aria-labelledby="system-title">
           <div className="lp-wrap">
-            <div className="lp-head">
-              <p className="lp-label" data-r>
-                {c.system.label}
-              </p>
-              <h2 id="system-title" className="lp-h2" data-r>
-                <Words text={c.system.title} />
-              </h2>
-              <p className="lp-body" data-r>
-                {c.system.body}
-              </p>
-            </div>
-            <div className="lp-bento">
-              <article className="lp-card" data-r>
-                <p className="lp-card-k">{c.system.web.k}</p>
-                <h3>{c.system.web.title}</h3>
-                <p>{c.system.web.body}</p>
-                <ul className="lp-points">
-                  {c.system.web.points.map((p) => (
-                    <li key={p}>
-                      <Check />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-              <article className="lp-card lp-card-navy" data-r style={{ ["--d" as string]: "90ms" }}>
-                <p className="lp-card-k">{c.system.growth.k}</p>
-                <h3>{c.system.growth.title}</h3>
-                <p>{c.system.growth.body}</p>
-                <ul className="lp-points">
-                  {c.system.growth.points.map((p) => (
-                    <li key={p}>
-                      <Check />
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-              <aside className="lp-report" data-r aria-label={c.system.report.title}>
-                <div className="lp-report-top">
-                  <strong>{c.system.report.title}</strong>
-                  <span>{c.system.report.sample}</span>
-                </div>
-                <div className="lp-report-grid">
-                  {c.system.report.metrics.map((m) => (
-                    <div key={m} className="lp-metric">
-                      <span>{m}</span>
-                      <i aria-hidden="true" />
-                    </div>
-                  ))}
-                </div>
-                <svg className="lp-spark" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true">
-                  <path d="M0 58 C40 54 60 40 100 44 S170 20 210 26 S290 10 330 14 S380 6 400 4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                </svg>
-              </aside>
+            <p className="lp-label" data-r>
+              {c.system.label}
+            </p>
+            <h2 id="system-title" className="lp-h2" data-r>
+              <Words text={c.system.title} />
+            </h2>
+            <p className="lp-body" data-r>
+              {c.system.body}
+            </p>
+            <div className="lp-rows">
+              {[c.system.web, c.system.growth].map((s) => (
+                <article key={s.k} className="lp-row-big" data-r>
+                  <div>
+                    <p className="lp-label">{s.k}</p>
+                    <h3>{s.title}</h3>
+                  </div>
+                  <div>
+                    <p>{s.body}</p>
+                    <ul className="lp-points">
+                      {s.points.map((p) => (
+                        <li key={p}>{p}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
 
         {/* ---------- process ---------- */}
-        <section className="lp-sec lp-alt-bg" aria-labelledby="process-title">
+        <section className="lp-sec lp-sec-tight" aria-labelledby="process-title">
           <div className="lp-wrap">
-            <div className="lp-head">
-              <p className="lp-label" data-r>
-                {c.process.label}
-              </p>
-              <h2 id="process-title" className="lp-h2" data-r>
-                <Words text={c.process.title} />
-              </h2>
-            </div>
-            <ol className="lp-steps">
-              {c.process.steps.map((s, i) => (
-                <li key={s.t} data-r style={{ ["--d" as string]: `${i * 80}ms` }}>
+            <p className="lp-label" data-r>
+              {c.process.label}
+            </p>
+            <h2 id="process-title" className="lp-h2" data-r>
+              <Words text={c.process.title} />
+            </h2>
+            <ol className="lp-rows">
+              {c.process.steps.map((s) => (
+                <li key={s.t} data-r>
                   <h3>{s.t}</h3>
                   <p>{s.d}</p>
                 </li>
@@ -290,18 +241,14 @@ export default function Landing({ lang }: { lang: LangCode }) {
         </section>
 
         {/* ---------- real work ---------- */}
-        <section className="lp-sec" aria-labelledby="work-title">
+        <section className="lp-sec lp-sec-tight" aria-labelledby="work-title">
           <div className="lp-wrap">
-            <div className="lp-head lp-head-row">
-              <div>
-                <p className="lp-label" data-r>
-                  {c.work.label}
-                </p>
-                <h2 id="work-title" className="lp-h2" data-r>
-                  <Words text={c.work.title} />
-                </h2>
-              </div>
-            </div>
+            <p className="lp-label" data-r>
+              {c.work.label}
+            </p>
+            <h2 id="work-title" className="lp-h2" data-r>
+              <Words text={c.work.title} />
+            </h2>
             <div className="lp-work">
               {c.work.items.map((w, i) => (
                 <article key={w.n} className="lp-case" data-r style={{ ["--d" as string]: `${i * 90}ms` }}>
@@ -318,7 +265,7 @@ export default function Landing({ lang }: { lang: LangCode }) {
         </section>
 
         {/* ---------- founder ---------- */}
-        <section className="lp-sec lp-alt-bg" aria-labelledby="about-title">
+        <section className="lp-sec" aria-labelledby="about-title">
           <div className="lp-wrap lp-about">
             <div className="lp-portrait lp-frame" data-r>
               <Image src="/brand/allan.jpg" alt={c.about.alt} width={720} height={900} sizes="(min-width: 900px) 40vw, 90vw" />
@@ -336,7 +283,7 @@ export default function Landing({ lang }: { lang: LangCode }) {
         </section>
 
         {/* ---------- FAQ (answers also feed search and AI engines) ---------- */}
-        <section className="lp-sec" aria-labelledby="faq-title">
+        <section className="lp-sec lp-sec-tight" aria-labelledby="faq-title">
           <div className="lp-wrap lp-faq-grid">
             <div>
               <p className="lp-label" data-r>
@@ -366,11 +313,6 @@ export default function Landing({ lang }: { lang: LangCode }) {
                 <Words text={c.book.title} />
               </h2>
               <p className="lp-body lp-body-light">{c.book.body}</p>
-              <ol className="lp-next">
-                {c.book.steps.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ol>
             </div>
             <div className="lp-form-card" data-r style={{ ["--d" as string]: "90ms" }}>
               <BookForm c={c.book.form} lang={lang} />
