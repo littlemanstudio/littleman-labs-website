@@ -1,18 +1,16 @@
 import type { NextConfig } from "next";
 
 /* Enforced Content-Security-Policy. Next inlines small bootstrap scripts and the JSON-LD blocks, so script-src keeps
-   'unsafe-inline' (a nonce would make every page dynamic and break the static CDN caching); 'wasm-unsafe-eval' is for the
-   statue's Meshopt decoder. Everything else is locked down to this site plus what the consent-gated Meta Pixel and the
-   FormSubmit contact form genuinely call. */
+   'unsafe-inline' (a nonce would make every page dynamic and break the static CDN caching). Everything else is locked
+   down to this site plus what the consent-gated Meta Pixel and the FormSubmit booking form genuinely call. */
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://connect.facebook.net",
+  "script-src 'self' 'unsafe-inline' https://connect.facebook.net",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://www.facebook.com https://*.facebook.com",
   "font-src 'self' data:",
-  "media-src 'self' blob:",
-  "connect-src 'self' blob: data: https://formsubmit.co https://www.facebook.com https://*.facebook.com https://connect.facebook.net",
-  "worker-src 'self' blob:",
+  "media-src 'self'",
+  "connect-src 'self' https://formsubmit.co https://www.facebook.com https://*.facebook.com https://connect.facebook.net",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -36,27 +34,31 @@ const nextConfig: NextConfig = {
   experimental: { globalNotFound: true },
   /* The live site's /blog was a "coming soon" placeholder (old CRM offer, English text, dead widget).
      It is not carried over: send anyone (and Google) to the homepage with a permanent redirect. */
-  /* The statue's model and photo never change between deploys of the same version: let browsers and the CDN keep them for a week,
-     and refresh quietly in the background afterwards, so repeat visits show the statue instantly. */
+  /* Long cache for the media that never changes between deploys; the CDN refreshes it quietly in the background. */
   async headers() {
     const cache = [{ key: "Cache-Control", value: "public, max-age=604800, stale-while-revalidate=2592000" }];
     return [
       { source: "/:path*", headers: securityHeaders },
       { source: "/og/:path*", headers: cache },
       { source: "/video/:path*", headers: cache },
-      { source: "/models/:path*", headers: cache },
       { source: "/brand/:path*", headers: cache },
       { source: "/work/:path*", headers: cache },
     ];
   },
   async redirects() {
+    /* The site is now one landing page. Every retired page goes to it, permanently, in its own language. */
+    const retired = ["services", "services/websites", "services/ads", "work", "about", "contact", "reddit", "reddit/:slug"];
     return [
+      ...retired.flatMap((p) => [
+        { source: `/${p}`, destination: "/", permanent: true },
+        { source: `/en/${p}`, destination: "/en", permanent: true },
+      ]),
       { source: "/blog", destination: "/", permanent: true },
       { source: "/blog.html", destination: "/", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
-      { source: "/services.html", destination: "/services", permanent: true },
-      { source: "/about.html", destination: "/about", permanent: true },
-      { source: "/contact.html", destination: "/contact", permanent: true },
+      { source: "/services.html", destination: "/", permanent: true },
+      { source: "/about.html", destination: "/", permanent: true },
+      { source: "/contact.html", destination: "/", permanent: true },
       { source: "/privacy.html", destination: "/privacy", permanent: true },
       { source: "/terms.html", destination: "/terms", permanent: true },
     ];

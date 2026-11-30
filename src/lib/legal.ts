@@ -97,7 +97,7 @@ export const PRIVACY: Record<Lang, Section[]> = {
     },
     {
       h2: "2. Información que Recopilamos",
-      body: "Cuando llena nuestro formulario de contacto, llama, envía un mensaje de texto, o nos escribe por WhatsApp, recopilamos lo que nos proporciona directamente: su nombre, correo electrónico, nombre de su negocio, y detalles sobre su consulta. No recopilamos información personal sensible a través de nuestro sitio.",
+      body: "Cuando llena nuestro formulario para agendar una llamada, llama, envía un mensaje de texto, o nos escribe por WhatsApp, recopilamos lo que nos proporciona directamente: su nombre, número de teléfono, y lo que necesita su negocio. Con el formulario también recibimos la página desde la que llegó y las etiquetas de la campaña del enlace (utm_source, utm_campaign y similares), para saber qué anuncio o enlace trajo su solicitud. No recopilamos información personal sensible a través de nuestro sitio.",
     },
     {
       h2: "3. Cómo Usamos su Información",
@@ -121,7 +121,7 @@ export const PRIVACY: Record<Lang, Section[]> = {
     },
     {
       h2: "8. Cookies y Análisis",
-      body: "Nuestro sitio usa Meta Pixel, una herramienta de Meta (Facebook) que coloca cookies en su navegador para entender qué anuncios traen visitantes a littlemanlabs.com. Puede ajustar la configuración de cookies de su navegador, o administrar sus preferencias de anuncios directamente en Meta, para limitar este rastreo.",
+      body: "Nuestro sitio usa Meta Pixel, una herramienta de Meta (Facebook) que coloca cookies en su navegador para entender qué anuncios traen visitantes a littlemanlabs.com. Solo se carga si usted lo acepta en el aviso de cookies. Si lo acepta y envía el formulario, enviamos a Meta que se completó una solicitud y los identificadores de cookie de Meta (_fbc y _fbp) para medir nuestros anuncios. Puede rechazarlo en el aviso, ajustar la configuración de cookies de su navegador, o administrar sus preferencias de anuncios directamente en Meta.",
     },
     {
       h2: "9. Cambios a esta Política",
@@ -135,7 +135,7 @@ export const PRIVACY: Record<Lang, Section[]> = {
     },
     {
       h2: "2. Information We Collect",
-      body: "When you fill out our contact form, call, text, or message us on WhatsApp, we collect what you provide directly: your name, email address, business name, and details about your inquiry. We do not collect sensitive personal information through our site.",
+      body: "When you fill out our form to book a call, call, text, or message us on WhatsApp, we collect what you provide directly: your name, phone number, and what your business needs. With the form we also receive the page you came from and the campaign tags in the link (utm_source, utm_campaign and similar), so we know which ad or link brought your request. We do not collect sensitive personal information through our site.",
     },
     {
       h2: "3. How We Use Your Information",
@@ -159,7 +159,7 @@ export const PRIVACY: Record<Lang, Section[]> = {
     },
     {
       h2: "8. Cookies & Analytics",
-      body: "Our site uses Meta Pixel, a tool from Meta (Facebook) that places cookies in your browser to understand which ads bring visitors to littlemanlabs.com. You can adjust your browser's cookie settings, or manage your ad preferences directly with Meta, to limit this tracking.",
+      body: "Our site uses Meta Pixel, a tool from Meta (Facebook) that places cookies in your browser to understand which ads bring visitors to littlemanlabs.com. It only loads if you accept it in the cookie notice. If you accept and send the form, we tell Meta that a request was completed and pass Meta's cookie identifiers (_fbc and _fbp) so we can measure our ads. You can decline in the notice, adjust your browser's cookie settings, or manage your ad preferences directly with Meta.",
     },
     {
       h2: "9. Changes to This Policy",

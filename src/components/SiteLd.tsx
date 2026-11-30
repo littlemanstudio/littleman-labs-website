@@ -1,11 +1,11 @@
 import JsonLd from "./JsonLd";
 import { metaDescription } from "@/lib/seo";
-import { copy } from "@/lib/i18n";
+import { landing } from "@/lib/landing";
 import { SITE, localize, type LangCode } from "@/lib/site";
 
 /* Site-wide business schema, written in the language of the page it appears on. */
 export default function SiteLd({ lang }: { lang: LangCode }) {
-  const c = copy[lang];
+  const c = landing[lang].system;
   const data = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -31,8 +31,8 @@ export default function SiteLd({ lang }: { lang: LangCode }) {
     sameAs: [SITE.instagram, SITE.tiktok, SITE.facebook, ...(SITE.gbp ? [SITE.gbp] : [])],
     ...(SITE.gbp ? { hasMap: SITE.gbp } : {}),
     makesOffer: [
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: c.services.items[0].title, url: `${SITE.url}${localize(lang, "/services/websites")}` } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: c.services.items[1].title, url: `${SITE.url}${localize(lang, "/services/ads")}` } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: c.web.k, description: c.web.body } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: c.growth.k, description: c.growth.body } },
     ],
   };
   return <JsonLd data={data} />;

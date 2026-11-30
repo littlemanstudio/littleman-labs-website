@@ -43,16 +43,12 @@ export const landing = {
         title: "Un sitio hecho para que la gente actúe.",
         body: "Sitios bilingües a la medida, rápidos en el teléfono y pensados para convertir visitas en llamadas, mensajes y citas. Un solo pago, y es suyo.",
         points: ["3 a 5 páginas, según su negocio", "Español e inglés desde el primer día", "En línea en 3 a 7 días laborables"],
-        more: "Ver detalles",
-        to: "/services/websites",
       },
       growth: {
         k: "Sistema de crecimiento",
         title: "Anuncios, CRM y seguimiento a cada lead.",
         body: "Anuncios en Meta administrados cada semana, un CRM donde queda cada llamada, formulario y mensaje de WhatsApp, y un plan de estrategia. Plan mensual.",
         points: ["Anuncios en Meta cada semana", "Seguimiento a cada lead", "Informe mensual de lo que entró"],
-        more: "Ver detalles",
-        to: "/services/ads",
       },
       report: {
         title: "Informe mensual",
@@ -73,8 +69,6 @@ export const landing = {
     work: {
       label: "Trabajo reciente",
       title: "Sitios reales, *en línea*.",
-      all: "Ver todo el trabajo",
-      to: "/work",
       items: [
         {
           n: "AGAVE Landscaping PR",
@@ -98,8 +92,6 @@ export const landing = {
       role: "Allan Gianni Rosario Bobet, fundador de Littleman Labs, Ponce, Puerto Rico",
       body: "Littleman Labs nació de una frustración sencilla: ver negocios en Ponce pagar a una empresa por el sitio web, a otra por los anuncios, y no recibir seguimiento de los clientes que sí escribieron. Allan armó el estudio para hacerlo como un solo sistema.",
       body2: "Todo proyecto empieza con una llamada gratis de 20 minutos. El objetivo es entender qué tiene, qué falta y si tiene sentido trabajar juntos.",
-      more: "Leer la historia completa",
-      to: "/about",
       alt: "Allan Rosario, fundador de Littleman Labs",
     },
     faq: {
@@ -144,12 +136,7 @@ export const landing = {
     footer: {
       tag: "Sitios web, anuncios y seguimiento en un solo sistema. Ponce, Puerto Rico.",
       connect: "Contacto",
-      site: "Sitio",
       legal: "Legal",
-      services: ["Sitios web", "Anuncios y crecimiento"],
-      work: "Trabajo",
-      about: "Sobre nosotros",
-      guides: "Guías",
       privacy: "Privacidad",
       terms: "Términos",
       rights: "Todos los derechos reservados.",
@@ -205,16 +192,12 @@ export const landing = {
         title: "A site built so people take action.",
         body: "Custom bilingual sites, fast on a phone and designed to turn visitors into calls, messages and bookings. One payment, and it is yours.",
         points: ["3 to 5 pages, based on your business", "Spanish and English from day one", "Live in 3 to 7 business days"],
-        more: "See details",
-        to: "/services/websites",
       },
       growth: {
         k: "Growth system",
         title: "Ads, a CRM and follow-up on every lead.",
         body: "Meta ads managed every week, a CRM where every call, form and WhatsApp message is logged, and a strategy plan. A monthly plan.",
         points: ["Meta ads every week", "Follow-up on every lead", "A monthly report of what came in"],
-        more: "See details",
-        to: "/services/ads",
       },
       report: {
         title: "Monthly report",
@@ -235,8 +218,6 @@ export const landing = {
     work: {
       label: "Recent work",
       title: "Real sites, *live*.",
-      all: "See all work",
-      to: "/work",
       items: [
         {
           n: "AGAVE Landscaping PR",
@@ -260,8 +241,6 @@ export const landing = {
       role: "Allan Gianni Rosario Bobet, founder of Littleman Labs, Ponce, Puerto Rico",
       body: "Littleman Labs started from a simple frustration: seeing businesses in Ponce pay one company for a website, another for ads, and get no follow-up on the customers who actually reached out. Allan built the studio to do it as one system.",
       body2: "Every project begins with a free 20-minute call. The point is to understand what you have, what is missing and whether working together makes sense.",
-      more: "Read the full story",
-      to: "/about",
       alt: "Allan Rosario, founder of Littleman Labs",
     },
     faq: {
@@ -306,12 +285,7 @@ export const landing = {
     footer: {
       tag: "Websites, ads and follow-up as one system. Ponce, Puerto Rico.",
       connect: "Contact",
-      site: "Site",
       legal: "Legal",
-      services: ["Websites", "Ads and growth"],
-      work: "Work",
-      about: "About",
-      guides: "Guides",
       privacy: "Privacy",
       terms: "Terms",
       rights: "All rights reserved.",

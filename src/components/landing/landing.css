@@ -956,7 +956,7 @@ body:has(.lp) {
 }
 .lp-foot-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  grid-template-columns: 1.6fr 1fr 1fr;
   gap: 32px;
 }
 .lp-foot-brand {
@@ -1045,42 +1045,6 @@ body:has(.lp) {
 }
 body:has(.cookie) .lp-sticky {
   display: none !important;
-}
-
-/* ---------- cookie banner, light version on this page ---------- */
-body:has(.lp) .cookie {
-  background: rgba(255, 255, 255, 0.96);
-  -webkit-backdrop-filter: blur(16px);
-  backdrop-filter: blur(16px);
-  border-color: rgba(0, 0, 0, 0.1);
-  box-shadow: 0 20px 50px -20px rgba(0, 0, 0, 0.3);
-  color: #1d1d1f;
-  text-shadow: none;
-  font-family: var(--font-inter), -apple-system, system-ui, sans-serif;
-}
-body:has(.lp) .cookie *,
-body:has(.lp) .cookie {
-  text-shadow: none;
-}
-body:has(.lp) .cookie p {
-  color: #6e6e73;
-}
-body:has(.lp) .cookie a {
-  color: #1d1d1f;
-}
-body:has(.lp) .cookie button {
-  border-color: rgba(0, 0, 0, 0.18);
-  color: #1d1d1f;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0;
-  text-transform: none;
-}
-body:has(.lp) .cookie button.yes {
-  background: #0b1f3f;
-  border-color: #0b1f3f;
-  color: #fff;
 }
 
 /* ---------- scroll reveals (only when JS marked the page) ---------- */
@@ -1185,4 +1149,31 @@ body:has(.lp) .cookie button.yes {
   .lp-footer {
     padding-bottom: 96px;
   }
+}
+
+/* ---------- legal pages (privacy, terms) ---------- */
+.lp-legal {
+  padding: calc(var(--head) + clamp(36px, 7vw, 96px)) 0 clamp(64px, 9vw, 120px);
+}
+.lp-legal .lp-wrap {
+  max-width: 820px;
+}
+.lp-legal .lp-micro {
+  margin-top: 14px;
+}
+.lp-legal h2 {
+  margin-top: 40px;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+}
+.lp-legal p {
+  margin-top: 10px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--mute);
+}
+.lp-legal .lp-link {
+  margin-top: 40px;
 }

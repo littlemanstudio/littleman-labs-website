@@ -2,14 +2,13 @@
 
 # Littleman Labs website
 
-Deployed to littlemanlabs.com from this repo (littlemanstudio/littleman-labs-website) via Vercel.
+Deployed to littlemanlabs.com from this repo (littlemanstudio/littleman-labs-website) via Vercel (`vercel.json` must keep `"framework": "nextjs"`).
 
-Since 2026-09-20 this is the "glass" build: Next.js 16 App Router, plain CSS in `src/app/globals.css`,
-GSAP + ScrollTrigger + Lenis, and a Three.js crystal statue (`src/components/BabyGlass.tsx`).
+Since 2026-11-30 the site is ONE white landing page (Next.js 16 App Router, plain CSS) plus the privacy and terms pages. The old dark "glass" build (3D statue, services, work, about, contact, guides) was removed; its old URLs redirect permanently to the landing page (see `next.config.ts`) and the code is in git history.
 
-- Spanish at `/`, English at `/en/*` (route groups `(es)` and `(en)`, each with its own root layout).
-- All copy lives in `src/lib/i18n.ts` (Spanish uses "usted"). SEO in `src/lib/seo.ts`, contact details in `src/lib/site.ts`.
-- `SITE.gbp` in `src/lib/site.ts` is empty until the Google Business Profile link exists.
+- Spanish at `/`, English at `/en` (route groups `(es)` and `(en)`, each with its own root layout). Legal pages at `/privacy` and `/terms` (and `/en/...`).
+- Landing page: `src/components/landing/` (`Landing.tsx` server page, `LandingClient.tsx` header, reel, form, sticky bar, `landing.css`). All landing copy in `src/lib/landing.ts` (Spanish uses "usted", no prices, no invented stats). Legal text in `src/lib/legal.ts`.
+- SEO in `src/lib/seo.ts`, contact details and the optional booking link in `src/lib/site.ts` (`SITE.booking`: paste a Cal.com or Google appointment link and every Book button opens it; `SITE.gbp`: Google Business Profile link, flows into the schema). `public/llms.txt` summarises the business for AI engines.
 - Update `LASTMOD` in `src/lib/seo.ts` by hand when page content changes.
-- The old `/blog` placeholder redirects to `/` (see `next.config.ts`).
-- Working copy for design iteration was `littleman-glass/`; this repo is now the source of truth.
+- Booking form: three questions, FormSubmit to info@littlemanlabs.com, sends UTM tags and (only after cookie consent) the Meta `_fbc`/`_fbp` cookies, and fires the Meta Lead event. Meta Pixel loads only after Accept (`CookieConsent.tsx`).
+- Build gotcha: the first `npm run build` stops on a Next.js security-advisory notice; running it again completes. Kill any old `next start` on the same port before taking screenshots, or the CSS 500s.

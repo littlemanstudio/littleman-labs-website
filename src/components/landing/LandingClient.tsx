@@ -1,16 +1,21 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useLang } from "../LangProvider";
 import { SITE } from "@/lib/site";
 import type { LandingCopy } from "@/lib/landing";
 
-const bookHref = SITE.booking || "#agendar";
 const bookProps = SITE.booking ? ({ target: "_blank", rel: "noopener noreferrer" } as const) : {};
+/* On the landing page the Book button scrolls to the form; on the legal pages it goes back to it. */
+const bookLink = (lang: string, home: boolean) => SITE.booking || (home ? "#agendar" : `${lang === "en" ? "/en" : "/"}#agendar`);
+const bookHref = SITE.booking || "#agendar";
 
 /* ---------- header: logo, language, one button ---------- */
 export function Header({ c }: { c: LandingCopy }) {
   const { setLang, lang } = useLang();
+  const pathname = usePathname();
+  const home = pathname === "/" || pathname === "/en";
   const [solid, setSolid] = useState(false);
   useEffect(() => {
     const on = () => setSolid(window.scrollY > 12);
@@ -29,7 +34,7 @@ export function Header({ c }: { c: LandingCopy }) {
         <button className="lp-lang" type="button" onClick={() => setLang(lang === "en" ? "es" : "en")} aria-label={c.header.langLabel}>
           {c.header.lang}
         </button>
-        <a className="lp-btn lp-btn-navy lp-btn-sm" href={bookHref} {...bookProps}>
+        <a className="lp-btn lp-btn-navy lp-btn-sm" href={bookLink(lang, home)} {...bookProps}>
           {c.header.book}
         </a>
       </div>

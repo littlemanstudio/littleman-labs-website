@@ -2,17 +2,13 @@
 
 > Littleman Labs is a web design and growth studio in Ponce, Puerto Rico. It builds bilingual (Spanish and English) websites and runs Meta ads, a CRM and follow-up on every lead as one system for businesses in Puerto Rico. Founder: Allan Gianni Rosario Bobet.
 
-Every project starts with a free 20-minute call (no sales script, no obligation). Websites are a one-time project, live in 3 to 7 business days. The growth system is a monthly plan: Meta ads managed every week, a CRM that logs every call, form and WhatsApp message, follow-up on each lead, a strategy plan and a monthly report. Pricing depends on scope and is given on the call.
+The site is a single page. Every project starts with a free 20-minute call (no sales script, no obligation), booked with a three-question form on the page. Websites are a one-time project, live in 3 to 7 business days, 3 to 5 pages, bilingual from day one. The growth system is a monthly plan: Meta ads managed every week, a CRM that logs every call, form and WhatsApp message, follow-up on each lead, a strategy plan and a monthly report. Pricing depends on scope and is given on the call.
 
 ## Pages
-- [Home, book a free call](https://www.littlemanlabs.com/): what we do and how to book (Spanish)
-- [Home in English](https://www.littlemanlabs.com/en)
-- [Websites](https://www.littlemanlabs.com/services/websites): custom bilingual websites, 3 to 7 business days
-- [Ads and growth system](https://www.littlemanlabs.com/services/ads): Meta ads, CRM, follow-up, monthly report
-- [Recent work](https://www.littlemanlabs.com/work): AGAVE Landscaping PR (landscape design, Ponce) and Xstatic Fit (online store)
-- [About Allan](https://www.littlemanlabs.com/about)
-- [Guides](https://www.littlemanlabs.com/reddit): answers to common questions from Puerto Rico business owners
-- [Privacy](https://www.littlemanlabs.com/privacy) and [Terms](https://www.littlemanlabs.com/terms)
+- [Home and booking (Spanish)](https://www.littlemanlabs.com/): what we do, recent work (AGAVE Landscaping PR, Xstatic Fit), FAQ, book a free call
+- [Home and booking (English)](https://www.littlemanlabs.com/en)
+- [Privacy policy](https://www.littlemanlabs.com/privacy)
+- [Terms and conditions](https://www.littlemanlabs.com/terms)
 
 ## Contact
 - Phone: +1 (787) 901-9020

@@ -30,6 +30,59 @@ const Check = () => (
   </svg>
 );
 
+export function LandingFooter({ lang, transcript = false }: { lang: LangCode; transcript?: boolean }) {
+  const c = landing[lang];
+  const h = (p: string) => localize(lang, p);
+  return (
+    <footer className="lp-footer">
+      <div className="lp-wrap lp-foot-grid">
+        <div>
+          <p className="lp-foot-brand">Littleman Labs</p>
+          <p className="lp-foot-tag">{c.footer.tag}</p>
+        </div>
+        <div>
+          <p className="lp-foot-h">{c.footer.connect}</p>
+          <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneLabel}</a>
+          <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">
+            WhatsApp
+          </a>
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+        </div>
+        <div>
+          <p className="lp-foot-h">{c.footer.legal}</p>
+          <Link href={h("/privacy")}>{c.footer.privacy}</Link>
+          <Link href={h("/terms")}>{c.footer.terms}</Link>
+          <span className="lp-social">
+            <a href={SITE.instagram} target="_blank" rel="noopener noreferrer">
+              Instagram
+            </a>
+            <a href={SITE.tiktok} target="_blank" rel="noopener noreferrer">
+              TikTok
+            </a>
+            <a href={SITE.facebook} target="_blank" rel="noopener noreferrer">
+              Facebook
+            </a>
+          </span>
+        </div>
+      </div>
+      <div className="lp-wrap lp-foot-row">
+        <span>
+          © {new Date().getFullYear()} Littleman Labs. {c.footer.rights}
+        </span>
+      </div>
+      {transcript ? (
+        <div className="lp-wrap lp-transcript">
+          <details>
+            <summary>{c.transcript.title}</summary>
+            <p>{c.transcript.lines}</p>
+            {c.transcript.note ? <p className="lp-transcript-note">{c.transcript.note}</p> : null}
+          </details>
+        </div>
+      ) : null}
+    </footer>
+  );
+}
+
 export default function Landing({ lang }: { lang: LangCode }) {
   const c = landing[lang];
   const h = (p: string) => localize(lang, p);
@@ -155,10 +208,6 @@ export default function Landing({ lang }: { lang: LangCode }) {
                     </li>
                   ))}
                 </ul>
-                <Link className="lp-link" href={h(c.system.web.to)}>
-                  {c.system.web.more}
-                  <Arrow />
-                </Link>
               </article>
               <article className="lp-card lp-card-navy" data-r style={{ ["--d" as string]: "90ms" }}>
                 <p className="lp-card-k">{c.system.growth.k}</p>
@@ -172,10 +221,6 @@ export default function Landing({ lang }: { lang: LangCode }) {
                     </li>
                   ))}
                 </ul>
-                <Link className="lp-link" href={h(c.system.growth.to)}>
-                  {c.system.growth.more}
-                  <Arrow />
-                </Link>
               </article>
               <aside className="lp-report" data-r aria-label={c.system.report.title}>
                 <div className="lp-report-top">
@@ -232,10 +277,6 @@ export default function Landing({ lang }: { lang: LangCode }) {
                   <Em text={c.work.title} />
                 </h2>
               </div>
-              <Link className="lp-link" href={h(c.work.to)} data-r>
-                {c.work.all}
-                <Arrow />
-              </Link>
             </div>
             <div className="lp-work">
               {c.work.items.map((w, i) => (
@@ -271,10 +312,6 @@ export default function Landing({ lang }: { lang: LangCode }) {
               <p className="lp-role">{c.about.role}</p>
               <p className="lp-body">{c.about.body}</p>
               <p className="lp-body">{c.about.body2}</p>
-              <Link className="lp-link" href={h(c.about.to)}>
-                {c.about.more}
-                <Arrow />
-              </Link>
             </div>
           </div>
         </section>
@@ -323,58 +360,7 @@ export default function Landing({ lang }: { lang: LangCode }) {
         </section>
       </main>
 
-      <footer className="lp-footer">
-        <div className="lp-wrap lp-foot-grid">
-          <div>
-            <p className="lp-foot-brand">Littleman Labs</p>
-            <p className="lp-foot-tag">{c.footer.tag}</p>
-          </div>
-          <div>
-            <p className="lp-foot-h">{c.footer.connect}</p>
-            <a href={`tel:${SITE.phoneTel}`}>{SITE.phoneLabel}</a>
-            <a href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">
-              WhatsApp
-            </a>
-            <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-          </div>
-          <div>
-            <p className="lp-foot-h">{c.footer.site}</p>
-            <Link href={h("/services/websites")}>{c.footer.services[0]}</Link>
-            <Link href={h("/services/ads")}>{c.footer.services[1]}</Link>
-            <Link href={h("/work")}>{c.footer.work}</Link>
-            <Link href={h("/about")}>{c.footer.about}</Link>
-            <Link href={h("/reddit")}>{c.footer.guides}</Link>
-          </div>
-          <div>
-            <p className="lp-foot-h">{c.footer.legal}</p>
-            <Link href={h("/privacy")}>{c.footer.privacy}</Link>
-            <Link href={h("/terms")}>{c.footer.terms}</Link>
-            <span className="lp-social">
-              <a href={SITE.instagram} target="_blank" rel="noopener noreferrer">
-                Instagram
-              </a>
-              <a href={SITE.tiktok} target="_blank" rel="noopener noreferrer">
-                TikTok
-              </a>
-              <a href={SITE.facebook} target="_blank" rel="noopener noreferrer">
-                Facebook
-              </a>
-            </span>
-          </div>
-        </div>
-        <div className="lp-wrap lp-foot-row">
-          <span>
-            © {new Date().getFullYear()} Littleman Labs. {c.footer.rights}
-          </span>
-        </div>
-        <div className="lp-wrap lp-transcript">
-          <details>
-            <summary>{c.transcript.title}</summary>
-            <p>{c.transcript.lines}</p>
-            {c.transcript.note ? <p className="lp-transcript-note">{c.transcript.note}</p> : null}
-          </details>
-        </div>
-      </footer>
+      <LandingFooter lang={lang} transcript />
 
       <StickyCta label={c.sticky} />
       <Reveals />
