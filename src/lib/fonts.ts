@@ -1,10 +1,11 @@
-import { EB_Garamond, Inter } from "next/font/google";
+import { Instrument_Serif, Inter } from "next/font/google";
 
-/* Inter for everything, EB Garamond italic only for the one emphasised word in each headline. */
-const serif = EB_Garamond({
+/* Inter for body and UI. Instrument Serif for headlines only, with the one emphasised word in italic navy.
+   Same pairing logic as the Dr. Rosario dental site: a condensed display serif at large sizes over a quiet sans. */
+const serif = Instrument_Serif({
   variable: "--font-serif",
   subsets: ["latin"],
-  weight: ["400", "500"],
+  weight: "400",
   style: ["normal", "italic"],
   display: "swap",
 });

@@ -11,10 +11,34 @@ import { SITE, localize, type LangCode } from "@/lib/site";
 const bookHref = SITE.booking || "#agendar";
 const bookProps = SITE.booking ? ({ target: "_blank", rel: "noopener noreferrer" } as const) : {};
 
-function Em({ text }: { text: string }) {
+/* Headline words, each inside its own mask so they can rise into place (CSS only; see .lp-w in landing.css).
+   Pieces that touch with no space between them, like an italic word and its full stop, share one mask so the
+   line can never break between them. `*word*` stays the italic navy word. */
+function Words({ text }: { text: string }) {
+  const groups: { t: string; em: boolean }[][] = [];
+  let open = false;
+  for (const p of parts(text)) {
+    for (const tok of p.t.split(/(\s+)/)) {
+      if (!tok) continue;
+      if (/^\s+$/.test(tok)) {
+        open = false;
+        continue;
+      }
+      if (open) groups[groups.length - 1].push({ t: tok, em: p.em });
+      else groups.push([{ t: tok, em: p.em }]);
+      open = true;
+    }
+  }
   return (
     <>
-      {parts(text).map((p, i) => (p.em ? <em key={i}>{p.t}</em> : <span key={i}>{p.t}</span>))}
+      {groups.map((g, i) => (
+        <span key={i}>
+          {i > 0 ? " " : null}
+          <span className="lp-w">
+            <span style={{ ["--i" as string]: i }}>{g.map((p, j) => (p.em ? <em key={j}>{p.t}</em> : <span key={j}>{p.t}</span>))}</span>
+          </span>
+        </span>
+      ))}
     </>
   );
 }
@@ -118,13 +142,13 @@ export default function Landing({ lang }: { lang: LangCode }) {
               <p className="lp-eyebrow lp-in" style={{ ["--d" as string]: "0ms" }}>
                 {c.hero.eyebrow}
               </p>
-              <h1 id="hero-title" className="lp-h1 lp-in" style={{ ["--d" as string]: "80ms" }}>
-                <Em text={c.hero.title} />
+              <h1 id="hero-title" className="lp-h1 lp-h1-in" style={{ ["--d" as string]: "100ms" }}>
+                <Words text={c.hero.title} />
               </h1>
-              <p className="lp-lead lp-in" style={{ ["--d" as string]: "180ms" }}>
+              <p className="lp-lead lp-in" style={{ ["--d" as string]: "450ms" }}>
                 {c.hero.body}
               </p>
-              <div className="lp-cta lp-in" style={{ ["--d" as string]: "280ms" }}>
+              <div className="lp-cta lp-in" style={{ ["--d" as string]: "560ms" }}>
                 <a className="lp-btn lp-btn-navy lp-btn-lg" href={bookHref} {...bookProps}>
                   {c.hero.cta}
                   <Arrow />
@@ -133,11 +157,11 @@ export default function Landing({ lang }: { lang: LangCode }) {
                   {c.hero.wa}
                 </a>
               </div>
-              <p className="lp-micro lp-in" style={{ ["--d" as string]: "340ms" }}>
+              <p className="lp-micro lp-in" style={{ ["--d" as string]: "640ms" }}>
                 {c.hero.note}
               </p>
             </div>
-            <div className="lp-hero-film lp-in" style={{ ["--d" as string]: "200ms" }}>
+            <div className="lp-hero-film lp-in" style={{ ["--d" as string]: "250ms" }}>
               <HeroFilm c={c} />
             </div>
           </div>
@@ -160,7 +184,7 @@ export default function Landing({ lang }: { lang: LangCode }) {
               {c.problem.label}
             </p>
             <h2 id="problem-title" className="lp-h2" data-r>
-              <Em text={c.problem.title} />
+              <Words text={c.problem.title} />
             </h2>
             <p className="lp-body" data-r>
               {c.problem.body}
@@ -189,7 +213,7 @@ export default function Landing({ lang }: { lang: LangCode }) {
                 {c.system.label}
               </p>
               <h2 id="system-title" className="lp-h2" data-r>
-                <Em text={c.system.title} />
+                <Words text={c.system.title} />
               </h2>
               <p className="lp-body" data-r>
                 {c.system.body}
@@ -251,7 +275,7 @@ export default function Landing({ lang }: { lang: LangCode }) {
                 {c.process.label}
               </p>
               <h2 id="process-title" className="lp-h2" data-r>
-                <Em text={c.process.title} />
+                <Words text={c.process.title} />
               </h2>
             </div>
             <ol className="lp-steps">
@@ -274,19 +298,14 @@ export default function Landing({ lang }: { lang: LangCode }) {
                   {c.work.label}
                 </p>
                 <h2 id="work-title" className="lp-h2" data-r>
-                  <Em text={c.work.title} />
+                  <Words text={c.work.title} />
                 </h2>
               </div>
             </div>
             <div className="lp-work">
               {c.work.items.map((w, i) => (
                 <article key={w.n} className="lp-case" data-r style={{ ["--d" as string]: `${i * 90}ms` }}>
-                  <div className="lp-browser">
-                    <div className="lp-browser-bar" aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
-                    </div>
+                  <div className="lp-browser lp-frame">
                     <Image src={w.img} alt={w.alt} width={1800} height={1025} sizes="(min-width: 900px) 46vw, 92vw" />
                   </div>
                   <h3>{w.n}</h3>
@@ -301,13 +320,13 @@ export default function Landing({ lang }: { lang: LangCode }) {
         {/* ---------- founder ---------- */}
         <section className="lp-sec lp-alt-bg" aria-labelledby="about-title">
           <div className="lp-wrap lp-about">
-            <div className="lp-portrait" data-r>
+            <div className="lp-portrait lp-frame" data-r>
               <Image src="/brand/allan.jpg" alt={c.about.alt} width={720} height={900} sizes="(min-width: 900px) 40vw, 90vw" />
             </div>
             <div data-r style={{ ["--d" as string]: "90ms" }}>
               <p className="lp-label">{c.about.label}</p>
               <h2 id="about-title" className="lp-h2">
-                <Em text={c.about.title} />
+                <Words text={c.about.title} />
               </h2>
               <p className="lp-role">{c.about.role}</p>
               <p className="lp-body">{c.about.body}</p>
@@ -324,7 +343,7 @@ export default function Landing({ lang }: { lang: LangCode }) {
                 {c.faq.label}
               </p>
               <h2 id="faq-title" className="lp-h2" data-r>
-                {c.faq.title}
+                <Words text={c.faq.title} />
               </h2>
             </div>
             <div className="lp-faq">
@@ -344,7 +363,7 @@ export default function Landing({ lang }: { lang: LangCode }) {
             <div data-r>
               <p className="lp-label lp-label-light">{c.book.label}</p>
               <h2 id="book-title" className="lp-h2 lp-h2-light">
-                <Em text={c.book.title} />
+                <Words text={c.book.title} />
               </h2>
               <p className="lp-body lp-body-light">{c.book.body}</p>
               <ol className="lp-next">
