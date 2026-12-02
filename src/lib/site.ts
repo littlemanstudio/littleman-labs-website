@@ -14,6 +14,8 @@ export const SITE = {
   /* Optional booking page (Cal.com, Google Calendar appointment page, HubSpot meetings). Empty: the landing page's own booking form is used. */
   booking: "",
   formEndpoint: "https://formsubmit.co/ajax/info@littlemanlabs.com",
+  /** Littleman CRM: every booking request also becomes a contact there (app/api/web-lead in littleman-bot). */
+  crmEndpoint: "https://bandeja.littlemanlabs.com/api/web-lead",
 } as const;
 
 /* Language lives in the URL: Spanish at /, English under /en. */

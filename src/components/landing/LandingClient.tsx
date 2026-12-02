@@ -163,6 +163,41 @@ export function StickyCta({ label }: { label: string }) {
   );
 }
 
+/* ---------- ad attribution (GoHighLevel's form embed pattern) ----------
+   Campaign tags from the link are kept in this browser for 30 days, first touch and last touch, so a visitor who
+   comes back later without the tags is still credited to the ad that brought them. Only link tags, the landing path
+   and the referring site are kept; nothing personal. */
+const ATTR_KEY = "lm_attr_v1";
+const ATTR_DAYS = 30;
+const TAGS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
+type Touch = Partial<Record<(typeof TAGS)[number], string>> & { at: number; landing?: string; referrer?: string };
+type Attr = { first?: Touch; last?: Touch };
+
+function readAttr(): Attr {
+  try {
+    const a = JSON.parse(localStorage.getItem(ATTR_KEY) ?? "null") as (Attr & { exp?: number }) | null;
+    if (!a || (a.exp && Date.now() > a.exp)) return {};
+    return a;
+  } catch {
+    return {};
+  }
+}
+
+export function rememberAttribution() {
+  try {
+    const q = new URLSearchParams(window.location.search);
+    const touch: Touch = { at: Date.now(), landing: window.location.pathname };
+    for (const k of TAGS) if (q.get(k)) touch[k] = q.get(k)!.slice(0, 120);
+    const external = document.referrer && !document.referrer.startsWith(window.location.origin) ? document.referrer.slice(0, 200) : "";
+    if (external) touch.referrer = external;
+    const tagged = TAGS.some((k) => touch[k]);
+    if (!tagged && !external) return;
+    const cur = readAttr();
+    const next = { first: cur.first ?? touch, last: touch, exp: Date.now() + ATTR_DAYS * 86_400_000 };
+    localStorage.setItem(ATTR_KEY, JSON.stringify(next));
+  } catch {}
+}
+
 /* ---------- booking form: one question at a time, delivered by FormSubmit to info@littlemanlabs.com ----------
    FormSubmit always answers HTTP 200, so the real result is the JSON `success` field. The same fields can be
    posted to HubSpot or a CRM right after this request later; email stays as the backup.
@@ -189,6 +224,8 @@ export function BookForm({ c, lang }: { c: LandingCopy["book"]["form"]; lang: st
     if (moved.current) field.current?.focus({ preventScroll: true });
   }, [step]);
 
+  useEffect(() => rememberAttribution(), []);
+
   const key = STEPS[step];
   const last = step === STEPS.length - 1;
   const done = status === "success";
@@ -214,16 +251,35 @@ export function BookForm({ c, lang }: { c: LandingCopy["book"]["form"]; lang: st
     data.append("message", values.message.trim());
     data.append("page_language", lang);
     data.append("page", window.location.pathname);
-    for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content"]) if (q.get(k)) data.append(k, q.get(k) as string);
-    if (document.referrer) data.append("referrer", document.referrer);
+    const attr = readAttr();
+    const lastTouch = attr.last ?? attr.first;
+    for (const k of TAGS) {
+      const v = q.get(k) ?? lastTouch?.[k];
+      if (v) data.append(k, v);
+    }
+    if (attr.first?.utm_source) data.append("first_utm_source", attr.first.utm_source);
+    if (attr.first?.utm_campaign) data.append("first_utm_campaign", attr.first.utm_campaign);
+    if (attr.first?.landing) data.append("landing", attr.first.landing);
+    const ref = document.referrer || lastTouch?.referrer || "";
+    if (ref) data.append("referrer", ref);
     const fbc = cookie("_fbc");
     const fbp = cookie("_fbp");
     if (fbc) data.append("fbc", fbc);
     if (fbp) data.append("fbp", fbp);
+    // Two deliveries at once: the CRM (the request becomes a contact with a call-back task) and the email backup.
+    // The visitor sees success when either one lands, so a request is never lost because one service is down.
+    const crm = fetch(SITE.crmEndpoint, { method: "POST", body: data })
+      .then((r) => r.ok)
+      .catch(() => false);
+    const mail = fetch(SITE.formEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: data })
+      .then(async (res) => {
+        const json = await res.json();
+        return res.ok && String(json?.success).toLowerCase() !== "false";
+      })
+      .catch(() => false);
     try {
-      const res = await fetch(SITE.formEndpoint, { method: "POST", headers: { Accept: "application/json" }, body: data });
-      const json = await res.json();
-      if (!res.ok || String(json?.success).toLowerCase() === "false") throw new Error("delivery failed");
+      const [inCrm, byMail] = await Promise.all([crm, mail]);
+      if (!inCrm && !byMail) throw new Error("delivery failed");
       setStatus("success");
       setValues({ message: "", phone: "", name: "" });
       setStep(0);

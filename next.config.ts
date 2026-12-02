@@ -10,7 +10,7 @@ const csp = [
   "img-src 'self' data: blob: https://www.facebook.com https://*.facebook.com",
   "font-src 'self' data:",
   "media-src 'self'",
-  "connect-src 'self' https://formsubmit.co https://www.facebook.com https://*.facebook.com https://connect.facebook.net",
+  "connect-src 'self' https://formsubmit.co https://bandeja.littlemanlabs.com https://www.facebook.com https://*.facebook.com https://connect.facebook.net",
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
