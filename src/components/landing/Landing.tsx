@@ -5,16 +5,22 @@ import JsonLd from "../JsonLd";
 import SiteLd from "../SiteLd";
 import { Header, HeroFilm, Reveals, StickyCta, BookForm } from "./LandingClient";
 import { landing, parts } from "@/lib/landing";
+import { pages } from "@/lib/pages";
+import { SHOTS, shotAlt } from "@/lib/shots";
+import type { ShotKey } from "@/lib/shots";
+
+const HOME_WORK: ShotKey[] = ["agave", "xstatic", "dental", "rosario"];
 import { faqLd } from "@/lib/seo";
 import { SITE, localize, type LangCode } from "@/lib/site";
 
-const bookHref = SITE.booking || "#agendar";
-const bookProps = SITE.booking ? ({ target: "_blank", rel: "noopener noreferrer" } as const) : {};
+export const bookHref = SITE.booking || "#agendar";
+export const bookProps = SITE.booking ? ({ target: "_blank", rel: "noopener noreferrer" } as const) : {};
 
 /* Headline words, each inside its own mask so they can rise into place (CSS only; see .lp-w in landing.css).
    Pieces that touch with no space between them, like an italic word and its full stop, share one mask so the
    line can never break between them. `*word*` stays the italic navy word. */
-function Words({ text }: { text: string }) {
+export function Words({ text, plain = false }: { text: string; plain?: boolean }) {
+  if (plain) return <>{parts(text).map((p, i) => (p.em ? <em key={i}>{p.t}</em> : <span key={i}>{p.t}</span>))}</>;
   const groups: { t: string; em: boolean }[][] = [];
   let open = false;
   for (const p of parts(text)) {
@@ -43,7 +49,7 @@ function Words({ text }: { text: string }) {
   );
 }
 
-const Arrow = () => (
+export const Arrow = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <path d="M5 12h14M13 6l6 6-6 6" />
   </svg>
@@ -57,6 +63,13 @@ export function LandingFooter({ lang, transcript = false }: { lang: LangCode; tr
         <div>
           <p className="lp-foot-brand">Littleman Labs</p>
           <p className="lp-foot-tag">{c.footer.tag}</p>
+        </div>
+        <div>
+          <p className="lp-foot-h">{pages[lang].footer.pages}</p>
+          <Link href={h("/services")}>{pages[lang].nav.services}</Link>
+          <Link href={h("/work")}>{pages[lang].nav.work}</Link>
+          <Link href={h("/about")}>{pages[lang].nav.about}</Link>
+          <Link href={h("/contact")}>{pages[lang].nav.contact}</Link>
         </div>
         <div>
           <p className="lp-foot-h">{c.footer.connect}</p>
@@ -101,6 +114,27 @@ export function LandingFooter({ lang, transcript = false }: { lang: LangCode; tr
   );
 }
 
+/* ---------- booking band: used at the foot of every page that has the form ---------- */
+export function BookBand({ lang, title, body }: { lang: LangCode; title?: string; body?: string }) {
+  const c = landing[lang];
+  return (
+    <section id="agendar" className="lp-book" aria-labelledby="book-title">
+      <div className="lp-wrap lp-book-grid">
+        <div data-r>
+          <p className="lp-label lp-label-light">{c.book.label}</p>
+          <h2 id="book-title" className="lp-h2 lp-h2-light">
+            <Words text={title ?? c.book.title} />
+          </h2>
+          <p className="lp-body lp-body-light">{body ?? c.book.body}</p>
+        </div>
+        <div className="lp-form-card" data-r style={{ ["--d" as string]: "90ms" }}>
+          <BookForm c={c.book.form} lang={lang} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function Landing({ lang }: { lang: LangCode }) {
   const c = landing[lang];
   const h = (p: string) => localize(lang, p);
@@ -129,35 +163,64 @@ export default function Landing({ lang }: { lang: LangCode }) {
       <Header c={c} />
 
       <main id="main">
-        {/* ---------- hero: split screen, headline left, the reel full height right ---------- */}
-        <section className="lp-hero" aria-labelledby="hero-title">
-          <div className="lp-hero-copy">
-            <h1 id="hero-title" className="lp-h1 lp-h1-in" style={{ ["--d" as string]: "100ms" }}>
-              <Words text={c.hero.title} />
+        {/* ---------- hero: the whole reel on the right, the headline and the call button on the left ---------- */}
+        <section className="lp-hero3" aria-labelledby="hero-title">
+          <div className="lp-hero3-copy">
+            <p className="lp-eyebrow lp-in" style={{ ["--d" as string]: "60ms" }}>
+              {c.hero.eyebrow}
+            </p>
+            <h1 id="hero-title" className="lp-hero3-h1 lp-in" style={{ ["--d" as string]: "120ms" }}>
+              <span>{c.hero.l1}</span> <span>
+                <Words text={c.hero.l2} plain />
+              </span>
             </h1>
-            <div className="lp-hero-low">
-              <p className="lp-lead lp-in" style={{ ["--d" as string]: "450ms" }}>
-                {c.hero.body}
-              </p>
-              <div className="lp-cta lp-in" style={{ ["--d" as string]: "560ms" }}>
-                <a className="lp-btn lp-btn-navy lp-btn-lg" href={bookHref} {...bookProps}>
-                  {c.hero.cta}
-                  <Arrow />
-                </a>
-                <a className="lp-link" href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">
-                  {c.hero.wa}
-                </a>
-              </div>
-              <p className="lp-micro lp-in" style={{ ["--d" as string]: "640ms" }}>
-                {c.hero.note}
-              </p>
-              <p className="lp-eyebrow lp-in" style={{ ["--d" as string]: "700ms" }}>
-                {c.hero.eyebrow}
-              </p>
+            <p className="lp-lead lp-in" style={{ ["--d" as string]: "260ms" }}>
+              {c.hero.body}
+            </p>
+            <div className="lp-cta lp-in" style={{ ["--d" as string]: "340ms" }}>
+              <a className="lp-btn lp-btn-call lp-btn-lg" href={bookHref} {...bookProps}>
+                {c.hero.cta}
+                <Arrow />
+              </a>
+              <a className="lp-link" href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">
+                {c.hero.wa}
+              </a>
             </div>
+            <p className="lp-micro lp-in" style={{ ["--d" as string]: "420ms" }}>
+              {c.hero.note}
+            </p>
           </div>
-          <div className="lp-hero-film lp-in" style={{ ["--d" as string]: "250ms" }}>
+          <div className="lp-hero3-film lp-in" style={{ ["--d" as string]: "150ms" }}>
             <HeroFilm c={c} />
+          </div>
+        </section>
+
+        {/* ---------- real work ---------- */}
+        <section className="lp-sec lp-sec-tight" aria-labelledby="work-title">
+          <div className="lp-wrap">
+            <p className="lp-label" data-r>
+              {c.work.label}
+            </p>
+            <h2 id="work-title" className="lp-h2" data-r>
+              <Words text={c.work.title} />
+            </h2>
+            <div className="lp-work">
+              {c.work.items.map((w, i) => (
+                <article key={w.n} className="lp-case" data-r style={{ ["--d" as string]: `${i * 90}ms` }}>
+                  <a className="lp-browser lp-frame" href={`https://${SHOTS[HOME_WORK[i]].host}`} target="_blank" rel="noopener noreferrer" aria-label={`${w.n}: ${SHOTS[HOME_WORK[i]].host}`}>
+                    <Image src={SHOTS[HOME_WORK[i]].hero} alt={shotAlt(lang, HOME_WORK[i], "hero")} width={2400} height={1500} sizes="(min-width: 900px) 46vw, 92vw" />
+                  </a>
+                  <h3>{w.n}</h3>
+                  <p className="lp-case-k">{w.k}</p>
+                  <p>{w.d}</p>
+                </article>
+              ))}
+            </div>
+            <p className="lp-more-row" data-r>
+              <Link className="lp-link" href={h("/work")}>
+                {c.work.all} <Arrow />
+              </Link>
+            </p>
           </div>
         </section>
 
@@ -213,6 +276,9 @@ export default function Landing({ lang }: { lang: LangCode }) {
                         <li key={p}>{p}</li>
                       ))}
                     </ul>
+                    <Link className="lp-link lp-more" href={h(s === c.system.web ? "/services/websites" : "/services/ads")}>
+                      {pages[lang].services.more} <Arrow />
+                    </Link>
                   </div>
                 </article>
               ))}
@@ -240,35 +306,11 @@ export default function Landing({ lang }: { lang: LangCode }) {
           </div>
         </section>
 
-        {/* ---------- real work ---------- */}
-        <section className="lp-sec lp-sec-tight" aria-labelledby="work-title">
-          <div className="lp-wrap">
-            <p className="lp-label" data-r>
-              {c.work.label}
-            </p>
-            <h2 id="work-title" className="lp-h2" data-r>
-              <Words text={c.work.title} />
-            </h2>
-            <div className="lp-work">
-              {c.work.items.map((w, i) => (
-                <article key={w.n} className="lp-case" data-r style={{ ["--d" as string]: `${i * 90}ms` }}>
-                  <div className="lp-browser lp-frame">
-                    <Image src={w.img} alt={w.alt} width={1800} height={1025} sizes="(min-width: 900px) 46vw, 92vw" />
-                  </div>
-                  <h3>{w.n}</h3>
-                  <p className="lp-case-k">{w.k}</p>
-                  <p>{w.d}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* ---------- founder ---------- */}
         <section className="lp-sec" aria-labelledby="about-title">
           <div className="lp-wrap lp-about">
             <div className="lp-portrait lp-frame" data-r>
-              <Image src="/brand/allan.jpg" alt={c.about.alt} width={720} height={900} sizes="(min-width: 900px) 40vw, 90vw" />
+              <Image src="/brand/allan.jpg" alt={c.about.alt} width={1080} height={1350} sizes="(min-width: 900px) 40vw, 90vw" />
             </div>
             <div data-r style={{ ["--d" as string]: "90ms" }}>
               <p className="lp-label">{c.about.label}</p>
@@ -278,6 +320,11 @@ export default function Landing({ lang }: { lang: LangCode }) {
               <p className="lp-role">{c.about.role}</p>
               <p className="lp-body">{c.about.body}</p>
               <p className="lp-body">{c.about.body2}</p>
+              <p className="lp-more-row">
+                <Link className="lp-link" href={h("/about")}>
+                  {pages[lang].nav.about} <Arrow />
+                </Link>
+              </p>
             </div>
           </div>
         </section>
@@ -304,21 +351,7 @@ export default function Landing({ lang }: { lang: LangCode }) {
           </div>
         </section>
 
-        {/* ---------- booking ---------- */}
-        <section id="agendar" className="lp-book" aria-labelledby="book-title">
-          <div className="lp-wrap lp-book-grid">
-            <div data-r>
-              <p className="lp-label lp-label-light">{c.book.label}</p>
-              <h2 id="book-title" className="lp-h2 lp-h2-light">
-                <Words text={c.book.title} />
-              </h2>
-              <p className="lp-body lp-body-light">{c.book.body}</p>
-            </div>
-            <div className="lp-form-card" data-r style={{ ["--d" as string]: "90ms" }}>
-              <BookForm c={c.book.form} lang={lang} />
-            </div>
-          </div>
-        </section>
+        <BookBand lang={lang} />
       </main>
 
       <LandingFooter lang={lang} transcript />

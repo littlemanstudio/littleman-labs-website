@@ -1,22 +1,52 @@
 import type { Metadata } from "next";
 import { SITE, localize, toEn, type LangCode } from "./site";
 
-export type PageKey = "home" | "privacy" | "terms";
+export type PageKey = "home" | "services" | "websites" | "ads" | "work" | "about" | "contact" | "privacy" | "terms";
 
 export const PATH: Record<PageKey, string> = {
   home: "/",
+  services: "/services",
+  websites: "/services/websites",
+  ads: "/services/ads",
+  work: "/work",
+  about: "/about",
+  contact: "/contact",
   privacy: "/privacy",
   terms: "/terms",
 };
 
-/* The legal pages reuse the home share image. */
-const OG: Record<PageKey, string> = { home: "home", privacy: "home", terms: "home" };
+/* Every page reuses the home share image. */
+const OG: Record<PageKey, string> = { home: "home", services: "home", websites: "home", ads: "home", work: "home", about: "home", contact: "home", privacy: "home", terms: "home" };
 
 /* Titles 50-60 characters, descriptions 150-160, one voice per language. */
 const META: Record<PageKey, Record<LangCode, { title: string; description: string }>> = {
   home: {
-    es: { title: "Diseño web y anuncios en Ponce, Puerto Rico | Littleman Labs", description: "Sitio web bilingüe, anuncios en Meta y seguimiento a cada mensaje en un solo sistema. Ponce, Puerto Rico. Agende una llamada gratis de 20 minutos con Littleman Labs." },
+    es: { title: "Diseño web y anuncios en Ponce, Puerto Rico | Littleman Labs", description: "Sitio web bilingüe, anuncios en Meta y seguimiento a cada mensaje en un solo sistema. Ponce, Puerto Rico. Agende una llamada gratis de 20 minutos." },
     en: { title: "Web design and ads in Ponce, Puerto Rico | Littleman Labs", description: "A bilingual website, Meta ads and follow-up on every message as one system. Based in Ponce, Puerto Rico. Book a free 20-minute call with Littleman Labs." },
+  },
+  services: {
+    es: { title: "Servicios: diseño web y anuncios en PR | Littleman Labs", description: "Sitios web bilingües a la medida y un sistema de crecimiento con anuncios en Meta, CRM y seguimiento a cada lead. Empiece con un sitio web y crezca a su ritmo." },
+    en: { title: "Services: web design and ads in PR | Littleman Labs", description: "Custom bilingual websites and a growth system with Meta ads, a CRM and follow-up on every lead. Start with a website and grow at your own pace, from Ponce, PR." },
+  },
+  websites: {
+    es: { title: "Diseño web bilingüe en Ponce, Puerto Rico | Littleman Labs", description: "Sitios web bilingües a la medida para negocios en Puerto Rico. En línea en 3 a 7 días laborables, hechos para convertir visitas en llamadas, mensajes y citas." },
+    en: { title: "Bilingual web design in Ponce, Puerto Rico | Littleman Labs", description: "Custom bilingual websites for businesses in Puerto Rico. Live in 3 to 7 business days, built to turn visitors into calls, messages and bookings. One payment." },
+  },
+  ads: {
+    es: { title: "Anuncios en Meta y sistema de crecimiento | Littleman Labs", description: "Sistema de crecimiento: anuncios en Meta cada semana, un CRM con seguimiento a cada lead y un plan de estrategia para hacer crecer su clientela en Puerto Rico." },
+    en: { title: "Meta ads and growth system in Puerto Rico | Littleman Labs", description: "A growth system: Meta ads managed every week, a CRM with follow-up on every lead and a strategy plan to grow your clientele in Puerto Rico. Monthly reports." },
+  },
+  work: {
+    es: { title: "Trabajo reciente: sitios web en Puerto Rico | Littleman Labs", description: "Proyectos de Littleman Labs: la tienda de Xstatic Fit, el sitio de AGAVE Landscaping PR en Ponce y los sitios del Dr. Rosario en Juana Díaz." },
+    en: { title: "Recent work: websites in Puerto Rico | Littleman Labs", description: "Littleman Labs projects: the Xstatic Fit store, the AGAVE Landscaping PR site in Ponce and the sites for Dr. Rosario's dental office in Juana Díaz, Puerto Rico." },
+  },
+  about: {
+    es: { title: "Sobre Allan y Littleman Labs | Diseño web en Ponce", description: "Conozca a Allan Gianni Rosario Bobet, fundador de Littleman Labs en Ponce, Puerto Rico, y cómo trabaja: sitio web, anuncios y seguimiento en un solo sistema." },
+    en: { title: "About Allan and Littleman Labs | Web design in Ponce", description: "Meet Allan Gianni Rosario Bobet, founder of Littleman Labs in Ponce, Puerto Rico, and how he works: website, ads and follow-up built as one system. Free call." },
+  },
+  contact: {
+    es: { title: "Contacto: llamada gratis de 20 minutos | Littleman Labs", description: "Escríbanos por el formulario o WhatsApp, o llámenos. Una llamada gratis de 20 minutos para hablar de su sitio web y cómo conseguir más clientes en Puerto Rico." },
+    en: { title: "Contact: free 20-minute call | Littleman Labs, Ponce PR", description: "Write through the form or WhatsApp, or call us. A free 20-minute call to talk about your website and how to win more customers in Puerto Rico. Bilingual." },
   },
   privacy: {
     es: { title: "Política de privacidad | Littleman Labs, Ponce, Puerto Rico", description: "Cómo Littleman Labs recopila, usa y protege su información de contacto, incluyendo el formulario para agendar, llamadas, WhatsApp y el uso de Meta Pixel." },
@@ -69,7 +99,13 @@ export const baseMetadata = (lang: LangCode): Metadata => ({
 
 /* Real content dates, updated by hand when a page's content changes (a build date would be a false signal). */
 export const LASTMOD: Record<PageKey, string> = {
-  home: "2026-11-30",
+  home: "2026-12-06",
+  services: "2026-12-06",
+  websites: "2026-12-06",
+  ads: "2026-12-06",
+  work: "2026-12-06",
+  about: "2026-12-06",
+  contact: "2026-12-06",
   privacy: "2026-11-30",
   terms: "2026-09-19",
 };

@@ -10,6 +10,9 @@ export const landing = {
     hero: {
       eyebrow: "Littleman Labs · Ponce, Puerto Rico",
       title: "Convierta sus mensajes en *clientes*.",
+      l1: "Convierta sus mensajes",
+      l2: "en *clientes*.",
+      place: "Ponce, Puerto Rico",
       body: "Un sitio web que convence, anuncios en Meta que traen a la gente correcta y seguimiento a cada mensaje. Un solo sistema, hecho para negocios en Puerto Rico.",
       cta: "Agendar llamada gratis",
       wa: "Escribir por WhatsApp",
@@ -59,6 +62,7 @@ export const landing = {
     work: {
       label: "Trabajo reciente",
       title: "Sitios reales, *en línea*.",
+      all: "Ver todo el trabajo",
       items: [
         {
           n: "AGAVE Landscaping PR",
@@ -73,6 +77,20 @@ export const landing = {
           d: "Tienda reconstruida desde Webflow a un sitio propio y rápido, con páginas de producto, carrito y un pago listo para Stripe.",
           img: "/work/xstatic.webp",
           alt: "Página principal de la tienda en línea de Xstatic Fit",
+        },
+        {
+          n: "Dr. Rosario, oficina dental",
+          k: "Oficina dental, Juana Díaz",
+          d: "Sitio bilingüe con una página por cada servicio dental, el teléfono siempre visible y los planes médicos aceptados a la vista.",
+          img: "/work/dental.webp",
+          alt: "Página principal del sitio de la oficina dental del Dr. Rosario en Juana Díaz",
+        },
+        {
+          n: "Dr. Juan R. Rosario",
+          k: "Sitio personal, Juana Díaz",
+          d: "Sitio personal en español con páginas sobre él y un formulario de invitaciones que hace una pregunta a la vez.",
+          img: "/work/dr-rosario.webp",
+          alt: "Página principal del sitio personal del Dr. Juan R. Rosario",
         },
       ],
     },
@@ -149,6 +167,9 @@ export const landing = {
     hero: {
       eyebrow: "Littleman Labs · Ponce, Puerto Rico",
       title: "Turn your messages into *customers*.",
+      l1: "Turn your messages",
+      l2: "into *customers*.",
+      place: "Ponce, Puerto Rico",
       body: "A website that convinces, Meta ads that bring the right people, and follow-up on every message. One system, built for businesses in Puerto Rico.",
       cta: "Book a free call",
       wa: "Message on WhatsApp",
@@ -198,6 +219,7 @@ export const landing = {
     work: {
       label: "Recent work",
       title: "Real sites, *live*.",
+      all: "See all work",
       items: [
         {
           n: "AGAVE Landscaping PR",
@@ -212,6 +234,20 @@ export const landing = {
           d: "A store rebuilt from Webflow into a fast standalone site, with product pages, a cart and a checkout ready for Stripe.",
           img: "/work/xstatic.webp",
           alt: "Home page of the Xstatic Fit online store",
+        },
+        {
+          n: "Dr. Rosario, dental office",
+          k: "Dental office, Juana Díaz",
+          d: "A bilingual site with one page for each dental service, the phone number always visible and the accepted insurance plans up front.",
+          img: "/work/dental.webp",
+          alt: "Home page of Dr. Rosario's dental office site in Juana Díaz",
+        },
+        {
+          n: "Dr. Juan R. Rosario",
+          k: "Personal site, Juana Díaz",
+          d: "A personal site in Spanish with pages about him and an invitation form that asks one question at a time.",
+          img: "/work/dr-rosario.webp",
+          alt: "Home page of Dr. Juan R. Rosario's personal site",
         },
       ],
     },

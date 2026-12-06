@@ -3,42 +3,106 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLang } from "../LangProvider";
-import { SITE } from "@/lib/site";
+import { SITE, toEn, toEs } from "@/lib/site";
+import { pages } from "@/lib/pages";
 import type { LandingCopy } from "@/lib/landing";
 
 const bookProps = SITE.booking ? ({ target: "_blank", rel: "noopener noreferrer" } as const) : {};
-/* On the landing page the Book button scrolls to the form; on the legal pages it goes back to it. */
-const bookLink = (lang: string, home: boolean) => SITE.booking || (home ? "#agendar" : `${lang === "en" ? "/en" : "/"}#agendar`);
 const bookHref = SITE.booking || "#agendar";
 
-/* ---------- header: logo, language, one button ---------- */
-export function Header({ c }: { c: LandingCopy }) {
+/* ---------- header: logo, page links, language, the call button, and the full screen menu ---------- */
+export function Header({ c, hasForm = true }: { c: LandingCopy; hasForm?: boolean }) {
   const { setLang, lang } = useLang();
   const pathname = usePathname();
-  const home = pathname === "/" || pathname === "/en";
-  const [solid, setSolid] = useState(false);
+  const nav = pages[lang].nav;
+  const [open, setOpen] = useState(false);
+  const h = (p: string) => (lang === "en" ? toEn(p) : p);
+  const here = toEs(pathname);
+  const book = SITE.booking || (hasForm ? "#agendar" : `${h("/contact")}#agendar`);
+
+  const items = [
+    { to: "/services", label: nav.services },
+    { to: "/work", label: nav.work },
+    { to: "/about", label: nav.about },
+    { to: "/contact", label: nav.contact },
+  ];
+  const isHere = (to: string) => here === to || here.startsWith(`${to}/`);
+
   useEffect(() => {
-    const on = () => setSolid(window.scrollY > 12);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
+    setOpen(false);
+  }, [pathname]);
+  useEffect(() => {
+    if (!open) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const key = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", key);
+    return () => {
+      document.body.style.overflow = prev;
+      window.removeEventListener("keydown", key);
+    };
+  }, [open]);
+
   return (
-    <header className="lp-header" data-solid={solid}>
-      <Link className="lp-brand" href={lang === "en" ? "/en" : "/"} aria-label="Littleman Labs">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/brand/logo-outlined-96.png" alt="" width={40} height={36} />
-        <span>Littleman Labs</span>
-      </Link>
-      <div className="lp-header-r">
-        <button className="lp-lang" type="button" onClick={() => setLang(lang === "en" ? "es" : "en")} aria-label={c.header.langLabel}>
-          {c.header.lang}
-        </button>
-        <a className="lp-btn lp-btn-navy lp-btn-sm" href={bookLink(lang, home)} {...bookProps}>
-          {c.header.book}
-        </a>
+    <>
+      <header className="lp-header">
+        <Link className="lp-brand" href={h("/")} aria-label="Littleman Labs">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/logo-outlined-96.png" alt="" width={40} height={36} />
+          <span>Littleman Labs</span>
+        </Link>
+        <nav className="lp-nav" aria-label={nav.label}>
+          {items.map((i) => (
+            <Link key={i.to} href={h(i.to)} aria-current={isHere(i.to) ? "page" : undefined}>
+              {i.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="lp-header-r">
+          <button className="lp-lang" type="button" onClick={() => setLang(lang === "en" ? "es" : "en")} aria-label={c.header.langLabel}>
+            {c.header.lang}
+          </button>
+          <a className="lp-btn lp-btn-call lp-btn-sm" href={book} {...bookProps}>
+            {c.header.book}
+          </a>
+          <button className="lp-burger" type="button" aria-label={nav.menu} aria-expanded={open} aria-controls="lp-menu" onClick={() => setOpen(true)}>
+            <span />
+          </button>
+        </div>
+      </header>
+
+      <div id="lp-menu" className="lp-menu" data-open={open} aria-hidden={!open} inert={!open} role="dialog" aria-modal="true" aria-label={nav.label}>
+        <div className="lp-menu-top">
+          <span>Littleman Labs</span>
+          <button className="lp-menu-x" type="button" aria-label={nav.close} onClick={() => setOpen(false)}>
+            ×
+          </button>
+        </div>
+        <nav className="lp-menu-links" aria-label={nav.label}>
+          <Link href={h("/")}>{nav.home}</Link>
+          {items.map((i) => (
+            <Link key={i.to} href={h(i.to)}>
+              {i.label}
+            </Link>
+          ))}
+          <span className="lp-menu-subs">
+            {nav.subs.map((sub) => (
+              <Link key={sub.to} href={h(sub.to)}>
+                {sub.label}
+              </Link>
+            ))}
+          </span>
+        </nav>
+        <div className="lp-menu-foot">
+          <button className="lp-lang" type="button" onClick={() => setLang(lang === "en" ? "es" : "en")} aria-label={c.header.langLabel}>
+            {lang === "en" ? "Español" : "English"}
+          </button>
+          <a className="lp-btn lp-btn-call" href={book} onClick={() => setOpen(false)} {...bookProps}>
+            {c.header.book}
+          </a>
+        </div>
       </div>
-    </header>
+    </>
   );
 }
 
@@ -156,7 +220,7 @@ export function StickyCta({ label }: { label: string }) {
   }, []);
   return (
     <div className="lp-sticky" data-show={show} aria-hidden={!show}>
-      <a className="lp-btn lp-btn-navy" href={bookHref} tabIndex={show ? 0 : -1} {...bookProps}>
+      <a className="lp-btn lp-btn-call" href={bookHref} tabIndex={show ? 0 : -1} {...bookProps}>
         {label}
       </a>
     </div>
@@ -367,7 +431,7 @@ export function BookForm({ c, lang }: { c: LandingCopy["book"]["form"]; lang: st
             </p>
           </div>
           <div className="lp-form-row">
-            <button className="lp-btn lp-btn-navy" type="submit" disabled={status === "sending"}>
+            <button className="lp-btn lp-btn-call" type="submit" disabled={status === "sending"}>
               {status === "sending" ? c.sending : last ? c.send : c.next}
             </button>
             {step > 0 && (

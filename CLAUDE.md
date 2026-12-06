@@ -4,7 +4,7 @@
 
 Deployed to littlemanlabs.com from this repo (littlemanstudio/littleman-labs-website) via Vercel (`vercel.json` must keep `"framework": "nextjs"`).
 
-Since 2026-11-30 the site is ONE white landing page (Next.js 16 App Router, plain CSS) plus the privacy and terms pages. The old dark "glass" build (3D statue, services, work, about, contact, guides) was removed; its old URLs redirect permanently to the landing page (see `next.config.ts`) and the code is in git history.
+Since 2026-11-30 the site was ONE landing page; on branch `site-menu` (2026-12-06, preview only, not merged) it became a small site in the Dr. Rosario dental language (bone grey, navy, teal call button): home with the split hero, /services (+ /websites, /ads), /work, /about, /contact, plus privacy and terms, with a header menu and full-screen menu. Page copy in `src/lib/pages.ts`, page bodies in `src/components/landing/Pages.tsx`. The old dark "glass" build (3D statue, services, work, about, contact, guides) was removed; its old URLs redirect permanently to the landing page (see `next.config.ts`) and the code is in git history.
 
 - Spanish at `/`, English at `/en` (route groups `(es)` and `(en)`, each with its own root layout). Legal pages at `/privacy` and `/terms` (and `/en/...`).
 - Landing page: `src/components/landing/` (`Landing.tsx` server page, `LandingClient.tsx` header, reel, form, sticky bar, `landing.css`). All landing copy in `src/lib/landing.ts` (Spanish uses "usted", no prices, no invented stats). Legal text in `src/lib/legal.ts`.

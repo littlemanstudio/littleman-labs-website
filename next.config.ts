@@ -46,8 +46,8 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
-    /* The site is now one landing page. Every retired page goes to it, permanently, in its own language. */
-    const retired = ["services", "services/websites", "services/ads", "work", "about", "contact", "reddit", "reddit/:slug"];
+    /* The old Reddit guides are not carried over: send them to the homepage in their own language. */
+    const retired = ["reddit", "reddit/:slug"];
     return [
       ...retired.flatMap((p) => [
         { source: `/${p}`, destination: "/", permanent: true },
@@ -56,9 +56,9 @@ const nextConfig: NextConfig = {
       { source: "/blog", destination: "/", permanent: true },
       { source: "/blog.html", destination: "/", permanent: true },
       { source: "/index.html", destination: "/", permanent: true },
-      { source: "/services.html", destination: "/", permanent: true },
-      { source: "/about.html", destination: "/", permanent: true },
-      { source: "/contact.html", destination: "/", permanent: true },
+      { source: "/services.html", destination: "/services", permanent: true },
+      { source: "/about.html", destination: "/about", permanent: true },
+      { source: "/contact.html", destination: "/contact", permanent: true },
       { source: "/privacy.html", destination: "/privacy", permanent: true },
       { source: "/terms.html", destination: "/terms", permanent: true },
     ];

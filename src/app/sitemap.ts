@@ -10,7 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const base = {
       lastModified: LASTMOD[key],
       changeFrequency: p === "/" ? ("monthly" as const) : ("yearly" as const),
-      priority: p === "/" ? 1 : 0.3,
+      priority: p === "/" ? 1 : p.startsWith("/privacy") || p.startsWith("/terms") ? 0.3 : 0.7,
       alternates: { languages: { es, en } },
     };
     return [{ url: es, ...base }, { url: en, ...base }];
