@@ -5,10 +5,10 @@ import type { LangCode } from "./site";
 export type ShotKey = "xstatic" | "agave" | "dental" | "rosario";
 
 export const SHOTS: Record<ShotKey, { name: { es: string; en: string }; host: string; hero: string; mid?: string; phone: string }> = {
-  xstatic: { name: { es: "Xstatic Fit", en: "Xstatic Fit" }, host: "xstaticfit.com", hero: "/work/xstatic-hero.webp", mid: "/work/xstatic-mid.webp", phone: "/work/xstatic-phone.webp" },
+  xstatic: { name: { es: "Xstatic Fit", en: "Xstatic Fit" }, host: "xstaticfit.com", hero: "/work/xstatic-hero.webp", mid: "/work/xstatic-mid-2.webp", phone: "/work/xstatic-phone.webp" },
   agave: { name: { es: "AGAVE Landscaping PR", en: "AGAVE Landscaping PR" }, host: "agavelandscapingpr.com", hero: "/work/agave-hero.webp", mid: "/work/agave-mid.webp", phone: "/work/agave-phone.webp" },
-  dental: { name: { es: "Dr. Rosario, oficina dental", en: "Dr. Rosario, dental office" }, host: "dentistajuanadiaz.com", hero: "/work/dental-hero.webp", mid: "/work/dental-mid.webp", phone: "/work/dental-phone.webp" },
-  rosario: { name: { es: "Dr. Juan R. Rosario", en: "Dr. Juan R. Rosario" }, host: "drjuanrosario.com", hero: "/work/rosario-hero.webp", phone: "/work/rosario-phone.webp" },
+  dental: { name: { es: "Dr. Rosario, oficina dental", en: "Dr. Rosario, dental office" }, host: "dentistajuanadiaz.com", hero: "/work/dental-hero.webp", mid: "/work/dental-mid-2.webp", phone: "/work/dental-phone.webp" },
+  rosario: { name: { es: "Dr. Juan R. Rosario", en: "Dr. Juan R. Rosario" }, host: "drjuanrosario.com", hero: "/work/rosario-hero-2.webp", phone: "/work/rosario-phone-2.webp" },
 };
 
 export const SHOT_KEYS: ShotKey[] = ["xstatic", "agave", "dental", "rosario"];

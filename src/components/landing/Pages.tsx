@@ -241,7 +241,7 @@ export function AboutPageBody({ lang }: P) {
       <section className="lp-sec lp-pagehead">
         <div className="lp-wrap lp-about">
           <div className="lp-portrait lp-frame lp-in" style={{ ["--d" as string]: "120ms" }}>
-            <Image src="/brand/allan.jpg" alt={c.about.alt} width={1080} height={1350} sizes="(min-width: 900px) 40vw, 90vw" priority />
+            <Image src="/brand/allan-2.jpg" alt={c.about.alt} width={1080} height={1350} sizes="(min-width: 900px) 40vw, 90vw" priority />
           </div>
           <div>
             <p className="lp-label lp-in" style={{ ["--d" as string]: "60ms" }}>

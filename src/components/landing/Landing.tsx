@@ -310,7 +310,7 @@ export default function Landing({ lang }: { lang: LangCode }) {
         <section className="lp-sec" aria-labelledby="about-title">
           <div className="lp-wrap lp-about">
             <div className="lp-portrait lp-frame" data-r>
-              <Image src="/brand/allan.jpg" alt={c.about.alt} width={1080} height={1350} sizes="(min-width: 900px) 40vw, 90vw" />
+              <Image src="/brand/allan-2.jpg" alt={c.about.alt} width={1080} height={1350} sizes="(min-width: 900px) 40vw, 90vw" />
             </div>
             <div data-r style={{ ["--d" as string]: "90ms" }}>
               <p className="lp-label">{c.about.label}</p>
