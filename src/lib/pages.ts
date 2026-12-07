@@ -22,12 +22,12 @@ export const pages = {
     footer: { pages: "Páginas" },
     services: {
       label: "Servicios",
-      title: "Dos piezas, *conectadas*.",
+      title: "Sitio web y sistema de *crecimiento*.",
       body: "Empiece con el sitio web. Sume el sistema de crecimiento cuando esté listo, o empiece con los dos. Los dos arrancan con la misma llamada gratis.",
       more: "Ver detalles",
       phones: "Así se ve en el teléfono",
       closeTitle: "¿Cuál le conviene primero?",
-      closeBody: "En la llamada lo vemos juntos. Veinte minutos, sin guion de ventas y sin compromiso.",
+      closeBody: "Lo decidimos en la llamada gratis de 20 minutos, según su negocio y su presupuesto.",
     },
     websites: {
       label: "Servicios · Sitios web",
@@ -39,8 +39,8 @@ export const pages = {
         { t: "Primero para el celular", d: "Se diseña primero para el teléfono, donde su cliente lo abre, y luego se ajusta a la computadora." },
         { t: "Una acción clara en cada página", d: "Llamar, escribir por WhatsApp, pedir una cotización o agendar: cada página dice qué hacer después." },
         { t: "Medible", d: "Dejamos el seguimiento configurado para que cada formulario, llamada y clic de WhatsApp se pueda medir." },
-        { t: "En línea en 3 a 7 días laborables", d: "Según las páginas y el contenido que haya que preparar, con avances reales en el camino." },
-        { t: "Un solo pago", d: "De 3 a 5 páginas, según su negocio. El sitio es un proyecto de pago único, y es suyo." },
+        { t: "En línea en 3 a 7 días laborables", d: "Según las páginas y el contenido que haya que preparar." },
+        { t: "Un solo pago", d: "De 3 a 5 páginas, según su negocio, en un proyecto de pago único. El sitio es suyo." },
       ],
       nextTitle: "¿Quiere más clientes cuando el sitio esté en línea?",
       nextLink: "Ver anuncios y seguimiento",
@@ -49,11 +49,11 @@ export const pages = {
     ads: {
       label: "Servicios · Sistema de crecimiento",
       title: "Anuncios, CRM y seguimiento a cada *lead*.",
-      body: "Anuncios en Meta administrados cada semana, un CRM donde queda cada llamada, formulario y mensaje de WhatsApp, y un plan de estrategia. Es un plan mensual.",
+      body: "Anuncios en Meta administrados cada semana, un CRM que registra cada llamada, formulario y mensaje de WhatsApp, y un plan de estrategia. Se paga como plan mensual.",
       rowsTitle: "Qué incluye",
       rows: [
         { t: "Anuncios en Meta cada semana", d: "Los administramos semana a semana para que lleguen a las personas correctas." },
-        { t: "Un CRM donde queda todo", d: "Cada llamada, formulario y mensaje de WhatsApp queda registrado, con su seguimiento." },
+        { t: "Un CRM que registra todo", d: "Cada llamada, formulario y mensaje de WhatsApp se registra, con su seguimiento." },
         { t: "Un plan de estrategia", d: "Una ruta clara de qué probar y dónde poner el presupuesto." },
         { t: "Informe mensual", d: "Un informe claro de lo que entró cada mes." },
         { t: "Se suma cuando esté listo", d: "Puede empezar con el sitio web y sumar el sistema de crecimiento después, o empezar con los dos." },
@@ -65,7 +65,7 @@ export const pages = {
     work: {
       label: "Trabajo",
       title: "Sitios reales, *en línea*.",
-      body: "Cuatro proyectos recientes: una tienda en línea de equipo de entrenamiento, un sitio de diseño de jardines en Ponce, y el sitio de una oficina dental y el sitio personal de un dentista en Juana Díaz. Cada uno se diseñó alrededor de lo que el negocio necesita que sus visitantes hagan después: comprar, llamar o pedir una cotización.",
+      body: "Cuatro proyectos recientes: una tienda en línea de equipo de entrenamiento, un sitio de diseño de jardines en Ponce, y la oficina dental y el sitio personal de un dentista en Juana Díaz. Cada uno gira en torno a lo que el visitante debe hacer después: comprar, llamar o pedir una cotización.",
       built: "Qué construimos",
       items: [
         {
@@ -76,8 +76,8 @@ export const pages = {
           alt: "Página principal de la tienda en línea de Xstatic Fit",
           detail: [
             "Una tienda reconstruida desde Webflow en un sitio Next.js rápido e independiente",
-            "Páginas de producto, carrito y un pago listo para Stripe",
-            "Un diseño fuerte y de alto contraste, hecho alrededor del equipo de entrenamiento",
+            "Páginas de producto, carrito y un proceso de pago preparado para Stripe",
+            "Diseño de alto contraste hecho alrededor del equipo de entrenamiento",
             "Páginas de envíos y devoluciones, garantía, nosotros y contacto",
           ],
         },
@@ -114,7 +114,7 @@ export const pages = {
           img: "/work/dr-rosario.webp",
           alt: "Página principal del sitio personal del Dr. Juan R. Rosario",
           detail: [
-            "Un sitio personal en español para un cirujano dentista, esposo y padre de seis hijos",
+            "Un sitio personal en español para un cirujano dentista de Juana Díaz",
             "Páginas sobre él y una sección de invitaciones a charlas y eventos",
             "Un formulario de invitación que hace una pregunta a la vez y envía el mensaje por WhatsApp o correo",
           ],
@@ -123,24 +123,23 @@ export const pages = {
       approachTitle: "Cómo encaramos cada proyecto",
       approach: [
         "Empezamos por la acción: qué debe hacer el visitante después, llamar, escribir, comprar o agendar.",
-        "Diseñamos primero para el celular y luego escalamos a la computadora.",
         "Mantenemos el sitio bilingüe cuando sus clientes lo son.",
         "Configuramos el seguimiento para que cada formulario, llamada y clic de WhatsApp se pueda medir.",
       ],
       closeTitle: "¿Desea un sitio como estos para su negocio?",
-      closeBody: "Agende una llamada gratis de 20 minutos y le decimos qué ayudaría de verdad.",
+      closeBody: "Agende una llamada gratis de 20 minutos y le decimos qué le serviría a su negocio.",
     },
     about: {
       label: "Nosotros",
       whoTitle: "Con quién trabajamos",
-      who: "Negocios en Puerto Rico que consiguen clientes por teléfono, WhatsApp y referidos: empresas de servicios, tiendas y estudios que necesitan un sitio web que trabaje tan duro como ellos, y anuncios que traigan a las personas correctas.",
+      who: "Negocios en Puerto Rico que consiguen clientes por teléfono, WhatsApp y referidos: empresas de servicios, tiendas y estudios. Necesitan un sitio que atienda esas llamadas y mensajes, y anuncios que traigan más.",
       howTitle: "Cómo trabajamos",
       how: [
         "Empezamos a construir apenas definimos el sistema con usted, sin esperar el plan perfecto.",
-        "Los cambios no esperan una semana. Los cambios pequeños suelen resolverse el mismo día.",
-        "Construimos las cosas una vez y bien, para que dejen de consumir sus horas.",
+        "Los cambios pequeños suelen resolverse el mismo día.",
+        "El seguimiento se configura una vez y sigue funcionando, para que no dependa de que alguien se acuerde de responder.",
       ],
-      closeTitle: "¿Le da curiosidad cómo se ve esto en la práctica?",
+      closeTitle: "Vea estos principios aplicados en proyectos reales.",
       closeLink: "Ver trabajo reciente",
     },
     contact: {
@@ -170,12 +169,12 @@ export const pages = {
     footer: { pages: "Pages" },
     services: {
       label: "Services",
-      title: "Two pieces, *connected*.",
+      title: "A website and a *growth* system.",
       body: "Start with the website. Add the growth system when you are ready, or start with both. Both begin with the same free call.",
       more: "See the details",
       phones: "How it looks on a phone",
       closeTitle: "Which one makes sense first?",
-      closeBody: "We work it out together on the call. Twenty minutes, no sales script, no obligation.",
+      closeBody: "We decide on the free 20-minute call, based on your business and your budget.",
     },
     websites: {
       label: "Services · Websites",
@@ -184,11 +183,11 @@ export const pages = {
       rowsTitle: "What is included",
       rows: [
         { t: "Bilingual from day one", d: "Spanish and English, with a language switch the visitor can see." },
-        { t: "Phone first", d: "Designed for the phone first, where your customer opens it, then scaled up to the desktop." },
+        { t: "Phone first", d: "Built for the phone first, where your customer opens it, then adjusted for desktop." },
         { t: "One clear action on every page", d: "Call, message on WhatsApp, ask for a quote or book: each page says what to do next." },
         { t: "Measurable", d: "We set up tracking so every form, call and WhatsApp click can be measured." },
-        { t: "Live in 3 to 7 business days", d: "Depending on the pages and the content to prepare, with real progress along the way." },
-        { t: "One payment", d: "3 to 5 pages, depending on your business. The site is a one-time project, and it is yours." },
+        { t: "Live in 3 to 7 business days", d: "Depending on the pages and the content to prepare." },
+        { t: "One payment", d: "3 to 5 pages, depending on your business, as a one-time project. The site is yours." },
       ],
       nextTitle: "Want more customers once the site is live?",
       nextLink: "See ads and follow-up",
@@ -197,11 +196,11 @@ export const pages = {
     ads: {
       label: "Services · Growth system",
       title: "Ads, a CRM and follow-up on every *lead*.",
-      body: "Meta ads managed every week, a CRM where every call, form and WhatsApp message is recorded, and a strategy plan. It is a monthly plan.",
+      body: "Meta ads managed every week, a CRM that logs every call, form and WhatsApp message, and a strategy plan. Billed as a monthly plan.",
       rowsTitle: "What is included",
       rows: [
         { t: "Meta ads every week", d: "We manage them week by week so they reach the right people." },
-        { t: "A CRM where everything lands", d: "Every call, form and WhatsApp message is recorded, with its follow-up." },
+        { t: "A CRM that logs everything", d: "Every call, form and WhatsApp message is recorded, with its follow-up." },
         { t: "A strategy plan", d: "A clear route for what to test and where to put the budget." },
         { t: "Monthly report", d: "A clear report of what came in each month." },
         { t: "Add it when you are ready", d: "You can start with the website and add the growth system later, or start with both." },
@@ -213,7 +212,7 @@ export const pages = {
     work: {
       label: "Work",
       title: "Real sites, *live*.",
-      body: "Four recent projects: an online store for training gear, a landscape design site in Ponce, and a dental office site and a personal site for a dentist in Juana Díaz. Each was built around what the business needs its visitors to do next: buy, call or ask for a quote.",
+      body: "Four recent projects: an online store for training gear, a landscape design site in Ponce, and the dental office and personal site of a dentist in Juana Díaz. Each one centers on what the visitor should do next: buy, call or ask for a quote.",
       built: "What we built",
       items: [
         {
@@ -225,7 +224,7 @@ export const pages = {
           detail: [
             "A store rebuilt from Webflow into a fast, standalone Next.js site",
             "Product pages, a cart and a checkout ready for Stripe",
-            "A bold, high-contrast design built around the training gear",
+            "High-contrast design built around the training gear",
             "Shipping and returns, guarantee, about and contact pages",
           ],
         },
@@ -262,7 +261,7 @@ export const pages = {
           img: "/work/dr-rosario.webp",
           alt: "Home page of Dr. Juan R. Rosario's personal site",
           detail: [
-            "A personal site in Spanish for a dentist, husband and father of six",
+            "A personal site in Spanish for a dentist in Juana Díaz",
             "Pages about him and a section for invitations to talks and events",
             "An invitation form that asks one question at a time and sends the message by WhatsApp or email",
           ],
@@ -271,24 +270,23 @@ export const pages = {
       approachTitle: "How we approach every project",
       approach: [
         "We start from the action: what should a visitor do next, call, message, buy or book.",
-        "We design for the phone first, then scale up to the desktop.",
         "We keep the site bilingual when your customers are.",
         "We set up tracking so every form, call and WhatsApp click can be measured.",
       ],
       closeTitle: "Want a site like these for your business?",
-      closeBody: "Book a free 20-minute call and we will tell you what would actually help.",
+      closeBody: "Book a free 20-minute call and we will tell you what would work for your business.",
     },
     about: {
       label: "About",
       whoTitle: "Who we work with",
-      who: "Businesses in Puerto Rico that win customers by phone, WhatsApp and referrals: service companies, shops and studios that need a website that works as hard as they do, and ads that bring in the right people.",
+      who: "Businesses in Puerto Rico that win customers by phone, WhatsApp and referrals: service companies, shops and studios. They need a site that handles those calls and messages, and ads that bring in more.",
       howTitle: "How we work",
       how: [
         "We start building as soon as we define the system with you, without waiting for a perfect plan.",
-        "Changes do not wait a week. Small changes are usually resolved the same day.",
-        "We build things once and well, so they stop taking your hours.",
+        "Small changes are usually resolved the same day.",
+        "Follow-up is set up once and keeps running, so it does not depend on someone remembering to reply.",
       ],
-      closeTitle: "Curious what this looks like in practice?",
+      closeTitle: "See these principles applied in real projects.",
       closeLink: "See recent work",
     },
     contact: {
