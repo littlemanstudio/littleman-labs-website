@@ -136,7 +136,7 @@ export const pages = {
       howTitle: "Cómo trabajamos",
       how: [
         "Empezamos a construir apenas definimos el sistema con usted, sin esperar el plan perfecto.",
-        "Los cambios pequeños suelen resolverse el mismo día.",
+        "Los ajustes menores se atienden normalmente el mismo día.",
         "El seguimiento se configura una vez y sigue funcionando, para que no dependa de que alguien se acuerde de responder.",
       ],
       closeTitle: "Vea estos principios aplicados en proyectos reales.",
@@ -283,7 +283,7 @@ export const pages = {
       howTitle: "How we work",
       how: [
         "We start building as soon as we define the system with you, without waiting for a perfect plan.",
-        "Small changes are usually resolved the same day.",
+        "Minor adjustments are normally handled the same day.",
         "Follow-up is set up once and keeps running, so it does not depend on someone remembering to reply.",
       ],
       closeTitle: "See these principles applied in real projects.",
