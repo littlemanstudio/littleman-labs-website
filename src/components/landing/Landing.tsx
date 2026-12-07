@@ -1,15 +1,16 @@
+import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import "./landing.css";
+import "./gallery.css";
+import { GalleryReveals, Loader, Passage, Reel, Timecode } from "./GalleryClient";
+import { gallery, PROJECTS, REEL, FLOAT_A, FLOAT_B } from "@/lib/gallery";
 import JsonLd from "../JsonLd";
 import SiteLd from "../SiteLd";
 import { Header, HeroFilm, Reveals, StickyCta, BookForm } from "./LandingClient";
 import { landing, parts } from "@/lib/landing";
 import { pages } from "@/lib/pages";
-import { SHOTS, shotAlt } from "@/lib/shots";
-import type { ShotKey } from "@/lib/shots";
 
-const HOME_WORK: ShotKey[] = ["agave", "xstatic", "dental", "rosario"];
 import { faqLd } from "@/lib/seo";
 import { SITE, localize, type LangCode } from "@/lib/site";
 
@@ -153,211 +154,179 @@ export default function Landing({ lang }: { lang: LangCode }) {
     publisher: { "@id": `${SITE.url}/#organization` },
   };
 
+  const g = gallery[lang];
+  const words = (text: string) =>
+    text.replace(/\*/g, "").split(" ").map((w, i) => (
+      <Fragment key={i}>
+        {i > 0 ? " " : null}
+        <span className="lg-w" style={{ ["--i" as string]: i }}>
+          {w}
+        </span>
+      </Fragment>
+    ));
+
   return (
-    <div className="lp">
+    <div className="lp lg">
       <SiteLd lang={lang} />
       <JsonLd data={[faqLd(c.faq.items.map((f) => ({ q: f.q, a: f.a }))), video]} />
+      <Loader cmd={g.loaderCmd} line={g.loaderLine} />
+      <noscript>
+        <style>{".lg-loader{display:none}.lg-w,.lg [data-g]{opacity:1!important;filter:none!important;transform:none!important}"}</style>
+      </noscript>
       <a className="lp-skip" href="#main">
         {c.skip}
       </a>
       <Header c={c} />
 
+      <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">
+        <clipPath id="lg-folder" clipPathUnits="objectBoundingBox">
+          <path d="M0 .07Q0 0 .06 0H.38C.46 0 .47 .11 .55 .11H.94Q1 .11 1 .18V.93Q1 1 .94 1H.06Q0 1 0 .93Z" />
+        </clipPath>
+      </svg>
+
       <main id="main">
-        {/* ---------- hero: the whole reel on the right, the headline and the call button on the left ---------- */}
-        <section className="lp-hero3" aria-labelledby="hero-title">
-          <div className="lp-hero3-copy">
-            <p className="lp-eyebrow lp-in" style={{ ["--d" as string]: "60ms" }}>
-              {c.hero.eyebrow}
-            </p>
-            <h1 id="hero-title" className="lp-hero3-h1 lp-in" style={{ ["--d" as string]: "120ms" }}>
-              <span>{c.hero.l1}</span> <span>
-                <Words text={c.hero.l2} plain />
-              </span>
-            </h1>
-            <p className="lp-lead lp-in" style={{ ["--d" as string]: "260ms" }}>
-              {c.hero.body}
-            </p>
-            <div className="lp-cta lp-in" style={{ ["--d" as string]: "340ms" }}>
-              <a className="lp-btn lp-btn-call lp-btn-lg" href={bookHref} {...bookProps}>
-                {c.hero.cta}
-                <Arrow />
-              </a>
-              <a className="lp-link" href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">
-                {c.hero.wa}
-              </a>
-            </div>
-            <p className="lp-micro lp-in" style={{ ["--d" as string]: "420ms" }}>
-              {c.hero.note}
-            </p>
+        <section className="lg-hero" aria-labelledby="hero-title">
+          <h1 id="hero-title">{words(c.hero.title)}</h1>
+          <p className="lg-sub">{g.heroSub}</p>
+          <div className="lg-actions">
+            <a className="lg-pill lg-pill-ink" href="#trabajo">
+              {g.explore}
+            </a>
+            <a className="lg-pill" href={bookHref} {...bookProps}>
+              {c.hero.cta}
+            </a>
           </div>
-          <div className="lp-hero3-film lp-in" style={{ ["--d" as string]: "150ms" }}>
+          <p className="lg-meta lg-mono">
+            <span>{g.count}</span>
+            <span>Ponce, PR</span>
+            <span>
+              <i className="lg-rec" /> <Timecode />
+            </span>
+          </p>
+        </section>
+
+        <Reel images={REEL} label={g.reelLabel} />
+
+        <div className="lg-marquee lg-mono" aria-hidden="true">
+          <div>
+            {[...g.marquee, ...g.marquee, ...g.marquee, ...g.marquee].map((m, i) => (
+              <span key={i}>{m}</span>
+            ))}
+          </div>
+        </div>
+
+        <section className="lg-sec lg-wrap lg-about" aria-labelledby="about-title">
+          <div className="lg-film">
             <HeroFilm c={c} />
           </div>
-        </section>
-
-        {/* ---------- real work ---------- */}
-        <section className="lp-sec lp-sec-tight" aria-labelledby="work-title">
-          <div className="lp-wrap">
-            <p className="lp-label" data-r>
-              {c.work.label}
+          <div>
+            <p className="lg-mono" data-g>
+              {c.about.label}
             </p>
-            <h2 id="work-title" className="lp-h2" data-r>
-              <Words text={c.work.title} />
+            <h2 id="about-title" data-g>
+              {g.aboutHead}
             </h2>
-            <div className="lp-work">
-              {c.work.items.map((w, i) => (
-                <article key={w.n} className="lp-case" data-r style={{ ["--d" as string]: `${i * 90}ms` }}>
-                  <a className="lp-browser lp-frame" href={`https://${SHOTS[HOME_WORK[i]].host}`} target="_blank" rel="noopener noreferrer" aria-label={`${w.n}: ${SHOTS[HOME_WORK[i]].host}`}>
-                    <Image src={SHOTS[HOME_WORK[i]].hero} alt={shotAlt(lang, HOME_WORK[i], "hero")} width={2400} height={1500} sizes="(min-width: 900px) 46vw, 92vw" />
-                  </a>
-                  <h3>{w.n}</h3>
-                  <p className="lp-case-k">{w.k}</p>
-                  <p>{w.d}</p>
-                </article>
-              ))}
-            </div>
-            <p className="lp-more-row" data-r>
-              <Link className="lp-link" href={h("/work")}>
-                {c.work.all} <Arrow />
-              </Link>
-            </p>
-          </div>
-        </section>
-
-        {/* ---------- the problem: one statement, three plain rows ---------- */}
-        <section className="lp-sec" aria-labelledby="problem-title">
-          <div className="lp-wrap">
-            <p className="lp-label" data-r>
-              {c.problem.label}
-            </p>
-            <h2 id="problem-title" className="lp-h2 lp-wide" data-r>
-              <Words text={c.problem.title} />
-            </h2>
-            <p className="lp-body" data-r>
-              {c.problem.body}
-            </p>
-            <ol className="lp-rows">
-              {c.problem.items.map((it) => (
-                <li key={it.t} data-r>
-                  <h3>{it.t}</h3>
-                  <p>{it.d}</p>
-                </li>
-              ))}
-            </ol>
-            <p className="lp-close" data-r>
-              {c.problem.close}
-            </p>
-          </div>
-        </section>
-
-        {/* ---------- the system: two plain rows, no cards ---------- */}
-        <section className="lp-sec lp-sec-tight" aria-labelledby="system-title">
-          <div className="lp-wrap">
-            <p className="lp-label" data-r>
-              {c.system.label}
-            </p>
-            <h2 id="system-title" className="lp-h2" data-r>
-              <Words text={c.system.title} />
-            </h2>
-            <p className="lp-body" data-r>
-              {c.system.body}
-            </p>
-            <div className="lp-rows">
-              {[c.system.web, c.system.growth].map((s) => (
-                <article key={s.k} className="lp-row-big" data-r>
-                  <div>
-                    <p className="lp-label">{s.k}</p>
-                    <h3>{s.title}</h3>
-                  </div>
-                  <div>
+            <p data-g>{c.about.body}</p>
+            <p data-g>{c.about.body2}</p>
+            <ul className="lg-rows">
+              {[
+                { s: c.system.web, to: "/services/websites" },
+                { s: c.system.growth, to: "/services/ads" },
+              ].map(({ s, to }) => (
+                <li key={s.k} data-g>
+                  <Link href={h(to)}>
+                    <h3>{s.k}</h3>
                     <p>{s.body}</p>
-                    <ul className="lp-points">
-                      {s.points.map((p) => (
-                        <li key={p}>{p}</li>
-                      ))}
-                    </ul>
-                    <Link className="lp-link lp-more" href={h(s === c.system.web ? "/services/websites" : "/services/ads")}>
-                      {pages[lang].services.more} <Arrow />
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- process ---------- */}
-        <section className="lp-sec lp-sec-tight" aria-labelledby="process-title">
-          <div className="lp-wrap">
-            <p className="lp-label" data-r>
-              {c.process.label}
-            </p>
-            <h2 id="process-title" className="lp-h2" data-r>
-              <Words text={c.process.title} />
-            </h2>
-            <ol className="lp-rows">
-              {c.process.steps.map((s) => (
-                <li key={s.t} data-r>
-                  <h3>{s.t}</h3>
-                  <p>{s.d}</p>
+                  </Link>
                 </li>
               ))}
-            </ol>
-          </div>
-        </section>
-
-        {/* ---------- founder ---------- */}
-        <section className="lp-sec" aria-labelledby="about-title">
-          <div className="lp-wrap lp-about">
-            <div className="lp-portrait lp-frame" data-r>
-              <Image src="/brand/allan-2.jpg" alt={c.about.alt} width={1080} height={1350} sizes="(min-width: 900px) 40vw, 90vw" />
-            </div>
-            <div data-r style={{ ["--d" as string]: "90ms" }}>
-              <p className="lp-label">{c.about.label}</p>
-              <h2 id="about-title" className="lp-h2">
-                <Words text={c.about.title} />
-              </h2>
-              <p className="lp-role">{c.about.role}</p>
-              <p className="lp-body">{c.about.body}</p>
-              <p className="lp-body">{c.about.body2}</p>
-              <p className="lp-more-row">
-                <Link className="lp-link" href={h("/about")}>
-                  {pages[lang].nav.about} <Arrow />
-                </Link>
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ---------- FAQ (answers also feed search and AI engines) ---------- */}
-        <section className="lp-sec lp-sec-tight" aria-labelledby="faq-title">
-          <div className="lp-wrap lp-faq-grid">
-            <div>
-              <p className="lp-label" data-r>
-                {c.faq.label}
-              </p>
-              <h2 id="faq-title" className="lp-h2" data-r>
-                <Words text={c.faq.title} />
-              </h2>
-            </div>
-            <div className="lp-faq">
-              {c.faq.items.map((f, i) => (
-                <details key={f.q} data-r style={{ ["--d" as string]: `${i * 40}ms` }}>
-                  <summary>{f.q}</summary>
-                  <p>{f.a}</p>
-                </details>
+              {c.process.steps.map((s) => (
+                <li key={s.t} data-g>
+                  <a>
+                    <h3>{s.t}</h3>
+                    <p>{s.d}</p>
+                  </a>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </section>
 
-        <BookBand lang={lang} />
+        <section id="trabajo" className="lg-sec lg-wrap" aria-labelledby="work-title">
+          <p className="lg-mono" data-g>
+            {g.foldersEyebrow}
+          </p>
+          <div className="lg-head" data-g>
+            <h2 id="work-title">{g.foldersHead}</h2>
+            <p>{g.foldersHint}</p>
+          </div>
+          <ul className="lg-grid">
+            {PROJECTS.map((p) => (
+              <li key={p.key} className="lg-piece" data-g>
+                <a href={`https://${p.host}`} target="_blank" rel="noopener noreferrer">
+                  <div className="lg-folder">
+                    <i className="lg-folder-shadow" />
+                    <div className="lg-back" style={{ backgroundImage: `url(${p.shots[0]})` }} />
+                    <i className="lg-peek" style={{ backgroundImage: `url(${p.shots[1]})` }} />
+                    <i className="lg-peek" style={{ backgroundImage: `url(${p.shots[2]})` }} />
+                    <div className="lg-front" />
+                    <div className="lg-info">
+                      <strong>{p.name}</strong>
+                      <span>{p[lang]}</span>
+                    </div>
+                    <span className="lg-go-btn" aria-hidden="true">
+                      <Arrow />
+                    </span>
+                  </div>
+                  <p className="lg-under lg-mono">
+                    <span>{p.host.replace("-preview.vercel.app", "")}</span>
+                    <span>{p.preview ? g.preview : g.live}</span>
+                  </p>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <Passage lines={g.passage} a={FLOAT_A} b={FLOAT_B} />
       </main>
 
-      <LandingFooter lang={lang} transcript />
+      <div className="lg-night">
+        <section className="lg-wrap lg-contact">
+          <p className="lg-mono" data-g>
+            {g.contactEyebrow}
+          </p>
+          <h2 data-g>{g.contactHead}</h2>
+          <div className="lg-actions" data-g>
+            <a className="lg-pill lg-pill-ink" href={SITE.whatsapp} target="_blank" rel="noopener noreferrer">
+              WhatsApp
+            </a>
+            <a className="lg-pill" href={`mailto:${SITE.email}`}>
+              {SITE.email}
+            </a>
+            <a className="lg-pill" href={SITE.instagram} target="_blank" rel="noopener noreferrer">
+              Instagram
+            </a>
+          </div>
+        </section>
+        <BookBand lang={lang} />
+        <section className="lg-wrap lg-faq" aria-labelledby="faq-title">
+          <h2 id="faq-title" className="lg-mono">
+            {c.faq.label}
+          </h2>
+          {c.faq.items.map((f) => (
+            <details key={f.q}>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </section>
+        <LandingFooter lang={lang} transcript />
+      </div>
 
       <StickyCta label={c.sticky} />
       <Reveals />
+      <GalleryReveals />
     </div>
   );
 }

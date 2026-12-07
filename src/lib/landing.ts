@@ -39,7 +39,7 @@ export const landing = {
       web: {
         k: "Sitio web",
         title: "Un sitio hecho para que la gente actúe.",
-        body: "Sitios bilingües a la medida, rápidos en el teléfono y pensados para convertir visitas en llamadas, mensajes y citas. Un solo pago, y es suyo.",
+        body: "Sitios bilingües hechos para cada negocio, rápidos en el teléfono, donde la visita encuentra cómo llamar, escribir o pedir cita. Un solo pago, y es suyo.",
         points: ["3 a 5 páginas, según su negocio", "Español e inglés desde el primer día", "En línea en 3 a 7 días laborables"],
       },
       growth: {
@@ -99,7 +99,7 @@ export const landing = {
       title: "Conozca a *Allan*.",
       role: "Allan Gianni Rosario Bobet, fundador de Littleman Labs, Ponce, Puerto Rico",
       body: "Littleman Labs empezó cuando Allan vio que negocios de Ponce pagaban a una empresa por el sitio web y a otra por los anuncios, y que nadie daba seguimiento a los clientes que sí escribían. Armó el estudio para encargarse de todo como un solo sistema.",
-      body2: "Todo proyecto empieza con una llamada gratis de 20 minutos, en la que vemos qué tiene el negocio, qué le falta y si tiene sentido trabajar juntos.",
+      body2: "Todo proyecto empieza con una llamada gratis de 20 minutos, por teléfono o WhatsApp.",
       alt: "Allan Rosario, fundador de Littleman Labs",
     },
     faq: {
@@ -142,7 +142,7 @@ export const landing = {
       },
     },
     footer: {
-      tag: "Sitios web, anuncios y seguimiento en un solo sistema. Ponce, Puerto Rico.",
+      tag: "Sitios web y anuncios en Meta desde Ponce, Puerto Rico.",
       connect: "Contacto",
       legal: "Legal",
       privacy: "Privacidad",
@@ -196,7 +196,7 @@ export const landing = {
       web: {
         k: "Website",
         title: "A site built so people take action.",
-        body: "Custom bilingual sites, fast on a phone and designed to turn visitors into calls, messages and bookings. One payment, and it is yours.",
+        body: "Bilingual sites built for each business, fast on a phone, where a visitor can easily call, write or book. One payment, and it is yours.",
         points: ["3 to 5 pages, based on your business", "Spanish and English from day one", "Live in 3 to 7 business days"],
       },
       growth: {
@@ -256,7 +256,7 @@ export const landing = {
       title: "Meet *Allan*.",
       role: "Allan Gianni Rosario Bobet, founder of Littleman Labs, Ponce, Puerto Rico",
       body: "Littleman Labs started when Allan saw businesses in Ponce paying one company for a website and another for ads, with nobody following up on the customers who did reach out. He built the studio to handle all of it as one system.",
-      body2: "Every project begins with a free 20-minute call, where we look at what you have, what is missing and whether working together makes sense.",
+      body2: "Every project starts with a free 20-minute call, by phone or WhatsApp.",
       alt: "Allan Rosario, founder of Littleman Labs",
     },
     faq: {
@@ -299,7 +299,7 @@ export const landing = {
       },
     },
     footer: {
-      tag: "Websites, ads and follow-up as one system. Ponce, Puerto Rico.",
+      tag: "Websites and Meta ads from Ponce, Puerto Rico.",
       connect: "Contact",
       legal: "Legal",
       privacy: "Privacy",
