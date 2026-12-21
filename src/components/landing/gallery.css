@@ -37,13 +37,6 @@ body:has(.lg) {
 .lg-tc {
   font-variant-numeric: tabular-nums;
 }
-.lg-rec {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #e5322d;
-}
 
 /* header */
 .lg .lp-header {

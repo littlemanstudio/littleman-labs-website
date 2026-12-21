@@ -31,72 +31,12 @@ export function Timecode() {
   );
 }
 
-/* Terminal opening: types the command, types the welcome line, then fades. Once per visit, any tap skips it. */
-export function Loader({ cmd, line }: { cmd: string; line: string }) {
-  const [state, setState] = useState<"run" | "out" | "gone">("run");
-  const [a, setA] = useState("");
-  const [b, setB] = useState("");
-
+/* No intro screen (removed 2026-12-20 at Allan's request): start the hero entrance on load. */
+export function Loader(_props: { cmd: string; line: string }) {
   useEffect(() => {
-    const root = document.documentElement;
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem("lg-seen") === "1";
-    } catch {}
-    if (seen || reduced()) {
-      setState("gone");
-      root.classList.add("lg-go");
-      return;
-    }
-    const timers: number[] = [];
-    const at = (ms: number, fn: () => void) => timers.push(window.setTimeout(fn, ms));
-    for (let i = 1; i <= cmd.length; i++) at(120 + i * 26, () => setA(cmd.slice(0, i)));
-    const start = 120 + cmd.length * 26 + 220;
-    for (let i = 1; i <= line.length; i++) at(start + i * 34, () => setB(line.slice(0, i)));
-    const done = () => {
-      timers.forEach(clearTimeout);
-      setState("out");
-      root.classList.add("lg-go");
-      try {
-        sessionStorage.setItem("lg-seen", "1");
-      } catch {}
-      window.setTimeout(() => setState("gone"), 800);
-    };
-    at(start + line.length * 34 + 620, done);
-    window.addEventListener("pointerdown", done, { once: true });
-    window.addEventListener("keydown", done, { once: true });
-    return () => {
-      timers.forEach(clearTimeout);
-      window.removeEventListener("pointerdown", done);
-      window.removeEventListener("keydown", done);
-    };
-  }, [cmd, line]);
-
-  if (state === "gone") return null;
-  const typingCmd = a.length < cmd.length;
-  return (
-    <div className="lg-loader" data-out={state === "out"} aria-hidden="true">
-      <div className="lg-term">
-        <div className="lg-term-top">
-          <span>LITTLEMANLABS.COM</span>
-          <span>
-            <i className="lg-rec" /> <Timecode />
-          </span>
-        </div>
-        <p>
-          <span>$</span> {a}
-          {!typingCmd && <b>ok</b>}
-        </p>
-        <p className="lg-term-big">
-          <span>&gt;</span> {b}
-          <i className="lg-caret" />
-        </p>
-        <div className="lg-bar">
-          <i style={{ transform: `scaleX(${(a.length + b.length) / (cmd.length + line.length)})` }} />
-        </div>
-      </div>
-    </div>
-  );
+    document.documentElement.classList.add("lg-go");
+  }, []);
+  return null;
 }
 
 /* Curved reel: a cylinder seen from inside. Each screenshot is cut into vertical strips so it bends. */

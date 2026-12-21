@@ -200,7 +200,7 @@ export default function Landing({ lang }: { lang: LangCode }) {
             <span>{g.count}</span>
             <span>Ponce, PR</span>
             <span>
-              <i className="lg-rec" /> <Timecode />
+              <Timecode />
             </span>
           </p>
         </section>
