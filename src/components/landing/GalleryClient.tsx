@@ -8,29 +8,6 @@ const smooth = (a: number, b: number, x: number) => {
   return t * t * (3 - 2 * t);
 };
 
-function timecode(ms: number) {
-  const f = Math.floor((ms % 1000) / (1000 / 24));
-  const t = Math.floor(ms / 1000);
-  return [Math.floor(t / 3600), Math.floor(t / 60) % 60, t % 60, f].map((n) => String(n).padStart(2, "0")).join(":");
-}
-
-export function Timecode() {
-  const ref = useRef<HTMLSpanElement>(null);
-  useEffect(() => {
-    if (reduced()) return;
-    const t0 = performance.now();
-    const id = window.setInterval(() => {
-      if (ref.current) ref.current.textContent = timecode(performance.now() - t0);
-    }, 84);
-    return () => window.clearInterval(id);
-  }, []);
-  return (
-    <span ref={ref} className="lg-tc" aria-hidden="true">
-      00:00:00:00
-    </span>
-  );
-}
-
 /* No intro screen (removed 2026-12-20 at Allan's request): start the hero entrance on load. */
 export function Loader(_props: { cmd: string; line: string }) {
   useEffect(() => {

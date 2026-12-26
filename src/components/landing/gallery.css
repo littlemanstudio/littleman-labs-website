@@ -34,9 +34,6 @@ body:has(.lg) {
   text-transform: uppercase;
   color: var(--mute);
 }
-.lg-tc {
-  font-variant-numeric: tabular-nums;
-}
 
 /* header */
 .lg .lp-header {
@@ -205,13 +202,6 @@ html.lg-go .lg-hero .lg-w,
 .lg .lg-pill-ink {
   background: #171717;
   color: #fff;
-}
-.lg-meta {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 12px;
-  margin: 20px 0 0;
 }
 
 /* curved reel */

@@ -3,7 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import "./landing.css";
 import "./gallery.css";
-import { GalleryReveals, Loader, Passage, Reel, Timecode } from "./GalleryClient";
+import { GalleryReveals, Loader, Passage, Reel } from "./GalleryClient";
 import { gallery, PROJECTS, REEL, FLOAT_A, FLOAT_B } from "@/lib/gallery";
 import JsonLd from "../JsonLd";
 import SiteLd from "../SiteLd";
@@ -196,13 +196,6 @@ export default function Landing({ lang }: { lang: LangCode }) {
               {c.hero.cta}
             </a>
           </div>
-          <p className="lg-meta lg-mono">
-            <span>{g.count}</span>
-            <span>Ponce, PR</span>
-            <span>
-              <Timecode />
-            </span>
-          </p>
         </section>
 
         <Reel images={REEL} label={g.reelLabel} />
