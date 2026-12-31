@@ -32,7 +32,7 @@ export function Device({ k, lang, sizes = "(min-width: 900px) 56vw, 92vw", prior
   return (
     <div className="lp-device">
       <div className="lp-browser lp-frame">
-        <Image src={s.hero} alt={shotAlt(lang, k, "hero")} width={2400} height={1500} sizes={sizes} priority={priority} />
+        <Image src={s.hero} alt={shotAlt(lang, k, "hero")} width={2400} height={1500} sizes={sizes} priority={priority} fetchPriority={priority ? "high" : undefined} />
       </div>
       <div className="lp-device-phone lp-frame">
         <Image src={s.phone} alt={shotAlt(lang, k, "phone")} width={1170} height={2532} sizes="14vw" />

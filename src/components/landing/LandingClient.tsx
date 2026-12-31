@@ -37,7 +37,10 @@ export function Header({ c, hasForm = true }: { c: LandingCopy; hasForm?: boolea
     document.body.style.overflow = "hidden";
     const key = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", key);
+    const from = document.activeElement as HTMLElement | null;
+    document.querySelector<HTMLElement>(".lp-menu-x")?.focus();
     return () => {
+      from?.focus();
       document.body.style.overflow = prev;
       window.removeEventListener("keydown", key);
     };
@@ -111,6 +114,7 @@ export function HeroFilm({ c }: { c: LandingCopy }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [muted, setMuted] = useState(true);
   const [still, setStill] = useState(false);
+  const stopped = useRef(false);
 
   useEffect(() => {
     const v = ref.current;
@@ -122,7 +126,7 @@ export function HeroFilm({ c }: { c: LandingCopy }) {
     }
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e.isIntersecting) v.play().catch(() => {});
+        if (e.isIntersecting && !stopped.current) v.play().catch(() => {});
         else v.pause();
       },
       { threshold: 0.25 },
@@ -131,10 +135,20 @@ export function HeroFilm({ c }: { c: LandingCopy }) {
     return () => io.disconnect();
   }, []);
 
+  const pause = () => {
+    const v = ref.current;
+    if (!v) return;
+    stopped.current = !still;
+    setStill(!still);
+    if (stopped.current) v.pause();
+    else v.play().catch(() => {});
+  };
+
   const toggle = () => {
     const v = ref.current;
     if (!v) return;
     if (still) {
+      stopped.current = false;
       setStill(false);
       v.muted = false;
       setMuted(false);
@@ -161,6 +175,9 @@ export function HeroFilm({ c }: { c: LandingCopy }) {
         preload="metadata"
         aria-label={c.hero.filmLabel}
       />
+      <button type="button" className="lp-sound lp-pause" onClick={pause}>
+        {still ? c.hero.play : c.hero.pause}
+      </button>
       <button type="button" className="lp-sound" onClick={toggle} aria-pressed={!muted}>
         {muted || still ? c.hero.sound : c.hero.mute}
       </button>
@@ -410,6 +427,7 @@ export function BookForm({ c, lang }: { c: LandingCopy["book"]["form"]; lang: st
                   }
                 }}
                 aria-describedby="lp-note"
+                aria-invalid={!!problem}
                 rows={3}
               />
             ) : (
@@ -424,6 +442,7 @@ export function BookForm({ c, lang }: { c: LandingCopy["book"]["form"]; lang: st
                 autoComplete={key === "phone" ? "tel" : "name"}
                 placeholder={key === "phone" ? c.phonePlaceholder : ""}
                 aria-describedby="lp-note"
+                aria-invalid={!!problem}
               />
             )}
             <p className="lp-note" id="lp-note" data-state={problem ? "error" : "idle"} role={problem ? "alert" : undefined}>

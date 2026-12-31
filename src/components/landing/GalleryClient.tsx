@@ -113,7 +113,7 @@ export function Reel({ images, label }: { images: string[]; label: string }) {
       const dt = Math.min(50, now - last);
       last = now;
       if (on) {
-        if (drag === null && !still) target += speed * dt;
+        if (drag === null && !still && !st.closest("[data-still]")) target += speed * dt;
         angle += (target - angle) * 0.085;
         place();
       }

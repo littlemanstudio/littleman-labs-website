@@ -1,3 +1,4 @@
+import { PauseStrip } from "./PauseStrip";
 import { Fragment } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -101,6 +102,13 @@ export function LandingFooter({ lang, transcript = false }: { lang: LangCode; tr
         <span>
           © {new Date().getFullYear()} Littleman Labs. {c.footer.rights}
         </span>
+        <span>
+          {lang === "en"
+            ? "If any part of this site does not work with your screen reader, keyboard or larger text, write to "
+            : "Si algo de este sitio no te funciona con lector de pantalla, teclado o letra grande, escribe a "}
+          <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+          {lang === "en" ? " and we will fix it." : " y lo corregimos."}
+        </span>
       </div>
       {transcript ? (
         <div className="lp-wrap lp-transcript">
@@ -198,14 +206,16 @@ export default function Landing({ lang }: { lang: LangCode }) {
           </div>
         </section>
 
-        <Reel images={REEL} label={g.reelLabel} />
-
-        <div className="lg-marquee lg-mono" aria-hidden="true">
-          <div>
-            {[...g.marquee, ...g.marquee, ...g.marquee, ...g.marquee].map((m, i) => (
-              <span key={i}>{m}</span>
-            ))}
+        <div className="lg-moving">
+          <Reel images={REEL} label={g.reelLabel} />
+          <div className="lg-marquee lg-mono" aria-hidden="true">
+            <div>
+              {[...g.marquee, ...g.marquee, ...g.marquee, ...g.marquee].map((m, i) => (
+                <span key={i}>{m}</span>
+              ))}
+            </div>
           </div>
+          <PauseStrip className="lg-hold" pause={lang === "en" ? "Pause motion" : "Pausar movimiento"} play={lang === "en" ? "Resume motion" : "Reanudar movimiento"} />
         </div>
 
         <section className="lg-sec lg-wrap lg-about" aria-labelledby="about-title">

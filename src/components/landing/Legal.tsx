@@ -17,7 +17,7 @@ export default function Legal({ kind, lang }: { kind: "privacy" | "terms"; lang:
       <a className="lp-skip" href="#main">
         {c.skip}
       </a>
-      <Header c={c} />
+      <Header c={c} hasForm={false} />
       <main id="main" className="lp-legal">
         <div className="lp-wrap">
           <h1 className="lp-h2">{kind === "privacy" ? t.privacyTitle : t.termsTitle}</h1>

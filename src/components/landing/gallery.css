@@ -7,7 +7,7 @@ body:has(.lg) {
 .lp.lg {
   --ink: #171717;
   --grey: #55555a;
-  --mute: #77777d;
+  --mute: #66666c;
   --hair: rgba(0, 0, 0, 0.09);
   --bone: #fff;
   --disp: var(--font-bric), -apple-system, "SF Pro Display", system-ui, sans-serif;
@@ -265,6 +265,25 @@ html.lg-go .lg-hero .lg-w,
   display: inline-block;
   animation: lg-run 40s linear infinite;
 }
+.lg-moving {
+  position: relative;
+}
+.lg-moving[data-still] .lg-marquee div {
+  animation-play-state: paused;
+}
+.lg-hold {
+  position: absolute;
+  right: 0;
+  bottom: 1px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: #fff;
+  color: #141416;
+  cursor: pointer;
+}
 .lg-marquee span {
   padding: 0 18px;
 }
@@ -336,7 +355,7 @@ html.lg-go .lg-hero .lg-w,
   padding: 18px 0;
   text-decoration: none;
 }
-.lg-rows h3 {
+.lg-rows :is(h2, h3) {
   margin: 0;
   font-size: 17px;
   font-weight: 600;
@@ -612,6 +631,13 @@ html.lg-go .lg-hero .lg-w,
   max-width: 14em;
   margin: 16px 0 28px;
   font-size: clamp(40px, 6.4vw, 92px);
+}
+.lg-night {
+  --mute: #9a9aa0;
+}
+.lg-night .lp-foot-h,
+.lg-night summary {
+  color: #fff;
 }
 .lg-night .lg-pill {
   background: #17171a;

@@ -74,7 +74,7 @@ function Rows({ title, rows }: { title?: string; rows: { t: string; d: string }[
         <ol className="lp-rows">
           {rows.map((r) => (
             <li key={r.t} data-r>
-              <h3>{r.t}</h3>
+              <h2>{r.t}</h2>
               <p>{r.d}</p>
             </li>
           ))}
@@ -115,7 +115,7 @@ export function ServicesBody({ lang }: P) {
               <article key={s.k} className="lp-row-big" data-r>
                 <div>
                   <p className="lp-label">{s.k}</p>
-                  <h3>{s.title}</h3>
+                  <h2>{s.title}</h2>
                 </div>
                 <div>
                   <p>{s.body}</p>
@@ -187,7 +187,7 @@ export function WorkPageBody({ lang }: P) {
                 <article key={it.n} className="lp-case-wide" data-r>
                   <div className="lp-case-media">
                     <a href={`https://${it.host}`} target="_blank" rel="noopener noreferrer" aria-label={`${it.n}: ${it.host}`} style={{ display: "block" }}>
-                      <Device k={k} lang={lang} />
+                      <Device k={k} lang={lang} priority={i === 0} />
                     </a>
                     {SHOTS[k].mid ? (
                       <div className="lp-browser lp-frame lp-mid">
@@ -241,7 +241,7 @@ export function AboutPageBody({ lang }: P) {
       <section className="lp-sec lp-pagehead">
         <div className="lp-wrap lp-about">
           <div className="lp-portrait lp-frame lp-in" style={{ ["--d" as string]: "120ms" }}>
-            <Image src="/brand/allan-2.jpg" alt={c.about.alt} width={1080} height={1350} sizes="(min-width: 900px) 40vw, 90vw" priority />
+            <Image src="/brand/allan-2.jpg" alt={c.about.alt} width={1080} height={1350} sizes="(min-width: 900px) 40vw, 90vw" priority fetchPriority="high" />
           </div>
           <div>
             <p className="lp-label lp-in" style={{ ["--d" as string]: "60ms" }}>

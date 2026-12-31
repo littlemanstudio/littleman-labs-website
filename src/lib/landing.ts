@@ -6,7 +6,7 @@ import type { LangCode } from "./site";
 export const landing = {
   es: {
     skip: "Saltar al contenido",
-    header: { book: "Agendar llamada", lang: "EN", langLabel: "Switch to English" },
+    header: { book: "Agendar llamada", lang: "EN", langLabel: "EN, switch to English" },
     hero: {
       eyebrow: "Littleman Labs · Ponce, Puerto Rico",
       title: "Convierta sus mensajes en *clientes*.",
@@ -20,6 +20,8 @@ export const landing = {
       filmLabel: "Video: Allan explica dónde se pierden los clientes",
       sound: "Activar sonido",
       mute: "Silenciar",
+      pause: "Pausar video",
+      play: "Reproducir video",
     },
     problem: {
       label: "Dónde se pierden",
@@ -163,7 +165,7 @@ export const landing = {
   },
   en: {
     skip: "Skip to content",
-    header: { book: "Book a call", lang: "ES", langLabel: "Cambiar a español" },
+    header: { book: "Book a call", lang: "ES", langLabel: "ES, cambiar a español" },
     hero: {
       eyebrow: "Littleman Labs · Ponce, Puerto Rico",
       title: "Turn your messages into *customers*.",
@@ -177,6 +179,8 @@ export const landing = {
       filmLabel: "Video: Allan explains where customers get lost",
       sound: "Turn sound on",
       mute: "Mute",
+      pause: "Pause video",
+      play: "Play video",
     },
     problem: {
       label: "Where customers get lost",
